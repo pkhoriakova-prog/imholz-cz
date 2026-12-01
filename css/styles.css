@@ -642,7 +642,7 @@ body > main{
 }
 
 /* the running head: plain tracked capitals on the outer margin, no bullet */
-.bb-section-label{
+.bb-section__label{
   margin:0;
   color:var(--ink-muted);
   font-size:var(--label-fs);
@@ -687,7 +687,7 @@ body > main{
 .bb-numbers{ position:relative; overflow:hidden; }
 .bb-numbers .bb-shell{ position:relative; z-index:1; }
 .bb-numbers__intro{ position:relative; }
-.bb-numbers__intro .bb-section-label{ position:absolute; left:0; top:0; }
+.bb-numbers__intro .bb-section__label{ position:absolute; left:0; top:0; }
 .bb-numbers__head{ margin-left:calc(33.3333% + var(--rule-inset)); }
 .bb-heading--numbers{ max-width:min(16.5em, 100%); }
 .bb-numbers__head .bb-copy--section{ max-width:36em; text-wrap:pretty; }
@@ -719,7 +719,7 @@ body > main{
   line-height:var(--lede-lh);
 }
 @media (max-width:1150px){
-  .bb-numbers__intro .bb-section-label{ position:static; display:block; margin-bottom:var(--gap-label-title); }
+  .bb-numbers__intro .bb-section__label{ position:static; display:block; margin-bottom:var(--gap-label-title); }
   .bb-numbers__head{ margin-left:0; }
   .bb-numbers__figures{ margin-left:0; grid-template-columns:repeat(3, 1fr); }
   .bb-fact{ padding:0 var(--rule-inset) 0 0; }
@@ -800,7 +800,7 @@ body > main{
 .bb-audiences__intro{
   position:relative;
 }
-.bb-audiences .bb-section-label{
+.bb-audiences .bb-section__label{
   position:absolute;
   left:0;
   top:0;
@@ -904,7 +904,7 @@ body > main{
 @media (max-width:1150px){
   /* the running head returns to the flow: there is no longer a margin wide
      enough to hold it beside the centred heading */
-  .bb-audiences .bb-section-label{ position:static; display:block; margin-bottom:var(--gap-label-title); }
+  .bb-audiences .bb-section__label{ position:static; display:block; margin-bottom:var(--gap-label-title); }
   .bb-audiences__head{ margin-left:0; }
   .bb-cards{ grid-template-columns:repeat(2, 1fr); }
 }
@@ -934,7 +934,7 @@ body > main{
   grid-template-columns:1fr 2fr;
   align-items:start;
 }
-.bb-contact .bb-section-label{ margin:0; }
+.bb-contact .bb-section__label{ margin:0; }
 
 .bb-contact__body{
   padding-left:var(--rule-inset);
@@ -1143,7 +1143,7 @@ body > main{
   line-height:1.4;
 }
 
-.bb-section-label--footer{
+.bb-section__label--footer{
   margin:0 0 clamp(16px, 1.5vw, 30px);
   color:rgba(255,255,255,.55);
   font-size:var(--label-fs);
@@ -1151,7 +1151,7 @@ body > main{
   letter-spacing:.16em;
   text-transform:uppercase;
 }
-.bb-section-label--footer-second{ margin-top:clamp(26px, 2.6vw, 52px); }
+.bb-section__label--footer-second{ margin-top:clamp(26px, 2.6vw, 52px); }
 
 .bb-foot-list{
   margin:0;
@@ -1218,7 +1218,6 @@ body > main{
   .bb-foot-list a{ overflow-wrap:anywhere; }
 }
 
-
 /* =========================================================================
    IM HOLZ CZ — components that imholz.at does not have
    Same tokens, same hairlines, same flat squared surfaces.
@@ -1241,14 +1240,13 @@ body > main{
   .bb-hero__image{ aspect-ratio:3 / 2; }
 }
 
-
 /* --- Block intro: running head on the margin, heading on the first rule ---
    The generic form of the intro used by In Numbers and For Whom. */
 .bb-block{ position:relative; overflow:hidden; }
 .bb-block::before{ content:none; }
 .bb-block .bb-shell{ position:relative; z-index:1; }
 .bb-block__intro{ position:relative; }
-.bb-block__intro .bb-section-label{ position:absolute; left:0; top:0; }
+.bb-block__intro .bb-section__label{ position:absolute; left:0; top:0; }
 .bb-block__head{ margin-left:calc(33.3333% + var(--rule-inset)); }
 .bb-block__head .bb-copy--section{ max-width:36em; text-wrap:pretty; }
 @media (min-width:1151px) and (max-width:1600px){
@@ -1259,7 +1257,7 @@ body > main{
 .bb-heading--block{ max-width:min(19em, 100%); }
 .bb-block__body{ margin-top:var(--gap-block-media); }
 @media (max-width:1150px){
-  .bb-block__intro .bb-section-label{ position:static; display:block; margin-bottom:var(--gap-label-title); }
+  .bb-block__intro .bb-section__label{ position:static; display:block; margin-bottom:var(--gap-label-title); }
   .bb-block__head{ margin-left:0; }
 }
 
@@ -1418,13 +1416,11 @@ body > main{
   .bb-site-header__cta{ display:none; }   /* the menu panel carries "Kontakty" */
 }
 
-
 /* "O IM HOLZ": the statement runs on two measured lines, not the narrow default */
 .bb-numbers .bb-heading--numbers{ max-width:min(21em, 100%); }
 
 /* the logo takes the visual weight of the contact button beside the language switch */
 :root{ --logo-h:calc(clamp(12px, .72vw, 15px) * 2.35); }
-
 
 /* the black headings of the blocks break into lines of an even length */
 .bb-heading--block,
@@ -1593,8 +1589,6 @@ body > main{
   .bb-solution-picker--live .bb-solution__arrow{ opacity:.6; }
 }
 
-
-
 /* --- Request form -----------------------------------------------------------
    A plain, familiar form on a white card: step 1 what is wanted (tick boxes; a
    ticked row opens its materials), step 2 contacts (boxed fields), one big
@@ -1609,7 +1603,7 @@ body > main{
   display:grid;
   gap:clamp(20px, 2vw, 36px);
 }
-.bb-form__section{ margin:0; padding:0; border:0; min-width:0; display:grid; gap:clamp(12px, 1vw, 18px); }
+
 .bb-form__grid{
   display:grid;
   grid-template-columns:repeat(2, minmax(0, 1fr));
@@ -1627,18 +1621,7 @@ body > main{
   letter-spacing:-.01em;
   line-height:1.2;
 }
-.bb-form__step{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:1.55em;
-  height:1.55em;
-  border-radius:50%;
-  background:var(--green);
-  color:var(--paper);
-  font-size:.7em;
-  font-weight:600;
-}
+
 .bb-form__help{
   margin:.7em 0 clamp(12px, 1vw, 20px);
   color:var(--ink-muted);
@@ -1646,7 +1629,7 @@ body > main{
   line-height:1.45;
 }
 
-/* step 1: tick rows */
+/* tick rows */
 .bb-pick-list{
   list-style:none;
   margin:0;
@@ -1733,7 +1716,7 @@ body > main{
 .bb-chip input:checked + span{ border-color:var(--green); background:var(--green); color:var(--paper); }
 .bb-chip input:focus-visible + span{ outline:2px solid var(--green); outline-offset:3px; }
 
-/* step 2: boxed fields */
+/* boxed fields */
 .bb-field{ display:flex; flex-direction:column; gap:6px; min-width:0; }
 .bb-field__label{
   color:var(--ink);
@@ -1853,124 +1836,14 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
 }
 .bb-pick-list--live .bb-pick--checked:not(.bb-pick--open) .bb-pick__summary:not(:empty){ display:block; }
 
-/* --- Request form, step by step: lighter ------------------------------------
-   One step is open at a time. A finished step folds into one line with a
-   "Změnit" link; the steps ahead are greyed until the one before is done. */
+/* --- Request form: lighter -------------------------------------------------
+   Lighter frame; the rows are spaced by their own margins. */
 .bb-form{
   padding:clamp(18px, 2vw, 40px) clamp(20px, 2.4vw, 50px);
   border-color:var(--rule);
   gap:0;
 }
 .bb-contact__body .bb-copy a{ color:var(--ink); text-decoration:underline; text-underline-offset:2px; }
-.bb-steps{ list-style:none; margin:0; padding:0; }
-.bb-step{ border-top:1px solid var(--hairline-soft); scroll-margin-top:calc(var(--header-h) + 14px); }
-.bb-step:first-child{ border-top:0; }
-.bb-step__head{
-  display:grid;
-  grid-template-columns:auto minmax(0, 1fr) auto;
-  align-items:center;
-  column-gap:clamp(12px, 1.2vw, 20px);
-  width:100%;
-  margin:0;
-  padding:clamp(14px, 1.3vw, 22px) 0;
-  border:0;
-  background:none;
-  color:var(--ink);
-  font:inherit;
-  text-align:left;
-  cursor:default;
-}
-.bb-step__no{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  width:2em;
-  height:2em;
-  border-radius:50%;
-  background:var(--green);
-  color:var(--paper);
-  font-size:clamp(12px, .8vw, 15px);
-  font-weight:600;
-  transition:background-color .25s ease, color .25s ease;
-}
-.bb-step__text{ display:grid; gap:2px; min-width:0; }
-.bb-step__title{
-  font-size:clamp(17px, 1.15vw, 23px);
-  font-weight:500;
-  letter-spacing:-.008em;
-  line-height:1.25;
-}
-.bb-step__sum{
-  display:none;
-  color:var(--ink-muted);
-  font-size:clamp(13px, .85vw, 16px);
-  line-height:1.4;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.bb-step__edit{
-  display:none;
-  color:var(--green);
-  font-size:clamp(12px, .78vw, 15px);
-  font-weight:600;
-  text-decoration:underline;
-  text-underline-offset:3px;
-}
-.bb-step__body{ padding:0 0 clamp(18px, 1.8vw, 32px) calc(2em + clamp(12px, 1.2vw, 20px)); }
-.bb-step__actions{ margin-top:clamp(16px, 1.4vw, 26px); }
-.bb-step__next{
-  display:none;
-  padding:.85em 1.6em;
-  border:1px solid var(--green);
-  background:var(--paper);
-  color:var(--green);
-  font:inherit;
-  font-size:clamp(14px, .9vw, 17px);
-  font-weight:600;
-  cursor:pointer;
-  transition:background-color .25s ease, color .25s ease;
-}
-.bb-step__next:hover,
-.bb-step__next:focus-visible{ background:var(--green); color:var(--paper); }
-
-/* script on: only the open step shows its body */
-.bb-steps--live .bb-step__next{ display:inline-block; }
-.bb-steps--live .bb-step__body{ display:none; }
-.bb-steps--live .bb-step.is-active .bb-step__body{ display:block; }
-.bb-steps--live .bb-step.is-done .bb-step__head{ cursor:pointer; }
-.bb-steps--live .bb-step.is-done:not(.is-active) .bb-step__sum{ display:block; }
-.bb-steps--live .bb-step.is-done:not(.is-active) .bb-step__edit{ display:inline; }
-.bb-steps--live .bb-step.is-done .bb-step__head:hover .bb-step__title{ color:var(--green); }
-.bb-steps--live .bb-step.is-done:not(.is-active) .bb-step__no{ color:transparent; }
-.bb-steps--live .bb-step.is-done:not(.is-active) .bb-step__no::after{
-  content:"";
-  width:.42em;
-  height:.22em;
-  margin-top:-.08em;
-  border-left:2px solid var(--paper);
-  border-bottom:2px solid var(--paper);
-  transform:rotate(-45deg);
-}
-.bb-steps--live .bb-step.is-locked .bb-step__head{ opacity:.42; pointer-events:none; }
-.bb-steps--live .bb-step.is-locked .bb-step__no{ background:var(--hairline); color:var(--ink-muted); }
-
-/* the review */
-.bb-review{ margin:0 0 clamp(16px, 1.4vw, 26px); }
-.bb-review__row{
-  display:grid;
-  grid-template-columns:minmax(6em, 9em) minmax(0, 1fr);
-  gap:4px clamp(12px, 1.4vw, 24px);
-  padding:.7em 0;
-  border-top:1px solid var(--hairline-soft);
-}
-.bb-review__row:first-child{ border-top:0; }
-.bb-review dt{ margin:0; color:var(--ink-muted); font-size:clamp(13px, .85vw, 16px); }
-.bb-review dd{ margin:0; font-size:clamp(14px, .95vw, 18px); line-height:1.45; overflow-wrap:anywhere; }
-.bb-review dd div + div{ margin-top:.25em; }
-.bb-review dd strong{ font-weight:600; }
-.bb-review__none{ color:var(--ink-muted); }
 
 /* lighter fields, chips and rows */
 .bb-field__input{ border-color:rgba(18,18,18,.2); }
@@ -1981,10 +1854,6 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
 .bb-form__help{ margin:0 0 clamp(10px, .9vw, 16px); padding:0; float:none; width:100%; color:var(--ink-muted); font-size:var(--lede-fs); line-height:1.45; }
 .bb-form__pick{ margin:0; padding:0; border:0; min-width:0; }
 
-@media (max-width:640px){
-  .bb-step__body{ padding-left:0; }
-}
-
 /* --- Check marks: one drawn mark (a vector file), centred, the same everywhere --- */
 .bb-pick__box::after{
   left:0; top:0; right:0; bottom:0;
@@ -1993,15 +1862,7 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
   transform:none;
   background:url("../images/icons/check-white.svg") center / 78% no-repeat;
 }
-.bb-steps--live .bb-step.is-done:not(.is-active) .bb-step__no::after{
-  position:absolute;
-  left:0; top:0; right:0; bottom:0;
-  width:auto; height:auto;
-  margin:0;
-  border:0;
-  transform:none;
-  background:url("../images/icons/check-white.svg") center / 64% no-repeat;
-}
+
 .bb-consent input{
   -webkit-appearance:none;
   appearance:none;
@@ -2018,7 +1879,6 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
 .bb-consent input:hover{ border-color:var(--green); }
 .bb-consent input:checked{ background-color:var(--green); border-color:var(--green); background-image:url("../images/icons/check-white.svg"); }
 .bb-consent input:focus-visible{ outline:2px solid var(--green); outline-offset:3px; }
-.bb-step__body .bb-form__actions{ margin-top:clamp(16px, 1.4vw, 26px); }
 
 /* --- Request form: friendlier -------------------------------------------- */
 .bb-field__error{
@@ -2051,28 +1911,13 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
   .bb-chip span{ display:flex; align-items:center; min-height:44px; padding:.5em 1.1em; }
   .bb-pick__head{ min-height:48px; }
   .bb-pick__toggle{ width:44px; height:44px; }
-  .bb-step__next, .bb-form__submit{ min-height:48px; }
+  .bb-form__submit{ min-height:48px; }
   .bb-field__input{ min-height:46px; }
   .bb-consent{ padding:.4em 0; }
 }
-.bb-step__head.is-moved{ outline:none; }
 
 /* --- Request form: sections that fold freely, one send button always there -- */
-.bb-steps--live .bb-step__head{ cursor:pointer; }
-.bb-steps--live .bb-step__head:hover .bb-step__title{ color:var(--green); }
-.bb-steps--live .bb-step:not(.is-active) .bb-step__sum:not(:empty){ display:block; }
-.bb-step__chev{
-  display:none;
-  width:.6em;
-  height:.6em;
-  margin-right:.4em;
-  border-right:1.5px solid var(--ink);
-  border-bottom:1.5px solid var(--ink);
-  transform:rotate(45deg) translate(-15%, -15%);
-  transition:transform .25s ease;
-}
-.bb-steps--live .bb-step__chev{ display:block; font-size:clamp(14px, .95vw, 18px); }
-.bb-steps--live .bb-step.is-active .bb-step__chev{ transform:rotate(-135deg) translate(-15%, -15%); }
+
 .bb-form__final{
   margin-top:clamp(6px, .6vw, 12px);
   padding-top:clamp(18px, 1.8vw, 32px);
@@ -2086,20 +1931,6 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
    Outlined numbers instead of solid discs, finer lines, quieter fields and
    tiles, and the site's own black button for sending. */
 .bb-form{ padding:clamp(14px, 1.6vw, 32px) clamp(18px, 2vw, 40px); }
-.bb-step__head{ padding:clamp(12px, 1.1vw, 18px) 0; column-gap:clamp(12px, 1vw, 16px); }
-.bb-step__no{
-  width:1.9em;
-  height:1.9em;
-  border:1px solid var(--hairline);
-  background:transparent;
-  color:var(--green);
-  font-size:clamp(11px, .72vw, 13px);
-  font-weight:600;
-}
-.bb-step__title{ font-size:clamp(16px, 1.05vw, 21px); font-weight:500; }
-.bb-step__sum{ font-size:clamp(12px, .8vw, 15px); }
-.bb-step__body{ padding-left:calc(1.9em + clamp(12px, 1vw, 16px)); padding-bottom:clamp(14px, 1.4vw, 24px); }
-.bb-step__chev{ border-color:var(--ink-muted); }
 
 /* fields */
 .bb-field__label{ color:var(--ink-muted); font-size:clamp(12px, .75vw, 14px); font-weight:500; letter-spacing:.02em; }
@@ -2157,25 +1988,8 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
 /* the folded summaries say what the choice belongs to ("Omítané řezivo: Smrk, Borovice"), so they may take a few lines */
 .bb-pick__summary{ white-space:normal; overflow:visible; text-overflow:clip; }
 .bb-pick__summary div + div{ margin-top:.15em; }
-.bb-step__sum{
-  white-space:normal;
-  display:none;
-  -webkit-line-clamp:3;
-  line-clamp:3;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
-}
-.bb-steps--live .bb-step:not(.is-active) .bb-step__sum:not(:empty){ display:-webkit-box; }
-.bb-step__sum span{ display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.bb-step__sum{ -webkit-line-clamp:unset; line-clamp:unset; display:none; }
-.bb-steps--live .bb-step:not(.is-active) .bb-step__sum:not(:empty){ display:block; }
 
 /* the two sections are plain headings: always open, the content runs the full width of the card */
-.bb-step__head{ display:flex; align-items:center; margin:0; cursor:default; }
-.bb-steps--live .bb-step__head{ cursor:default; }
-.bb-steps--live .bb-step__head:hover .bb-step__title{ color:inherit; }
-.bb-steps--live .bb-step__body{ display:block; }
-.bb-step__body{ padding-left:0; }
 
 #poptavka .bb-contact__body .bb-copy--section{ max-width:30em; }
 
@@ -2183,7 +1997,6 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
    Story white (a hairline closes the hero above it), catalogue grey with white
    cards, benefits white with the green panel, services white with grey cards
    (a hairline above), request grey. */
-
 
 /* --- Catalogue: white cards on the grey ground ------------------------------- */
 .bb-insight{ background:repeating-linear-gradient(135deg, rgba(18,18,18,.016) 0 1px, transparent 1px 11px), var(--paper-warm); border:1px solid var(--rule); }
@@ -2230,9 +2043,7 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
   padding:0;
   margin:var(--gap-block-media) 0 0 var(--rule-inset);
 }
-.bb-step__head{ padding-top:0; }
-.bb-step + .bb-step{ margin-top:clamp(8px, .8vw, 14px); }
-.bb-step{ border-top-color:rgba(18,18,18,.1); }
+
 .bb-form__final{ border-top-color:rgba(18,18,18,.1); }
 .bb-pick-list, .bb-pick, .bb-pick__advice{ border-color:rgba(18,18,18,.1); }
 .bb-field__input{ border-color:rgba(18,18,18,.18); }
@@ -2251,9 +2062,7 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
 .bb-contact__ground::after{ border:0; }
 
 /* --- Request form: no rules inside, the spacing does the work -------------------- */
-.bb-step,
-.bb-step:first-child{ border-top:0; }
-.bb-step + .bb-step{ margin-top:clamp(26px, 2.6vw, 48px); }
+
 .bb-pick-list,
 .bb-pick,
 .bb-pick__advice,
@@ -2276,7 +2085,7 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
   .bb-pick-list{ grid-template-columns:minmax(0, 1fr); }
 }
 
-/* --- Request: one column again; the rows sit together in one white block, tighter, and step 2 is closer to step 1 --- */
+/* --- Request: one column again; the rows sit together in one white block, tighter--- */
 .bb-pick-list{
   display:block;
   background:var(--paper);
@@ -2287,10 +2096,9 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
 .bb-pick__head,
 .bb-pick__advice{ padding-top:clamp(7px, .6vw, 10px); padding-bottom:clamp(7px, .6vw, 10px); }
 .bb-pick__items{ padding-bottom:clamp(8px, .7vw, 12px); }
-.bb-step__body{ padding-bottom:0; }
-.bb-step + .bb-step{ margin-top:clamp(18px, 1.7vw, 30px); }
+
 .bb-form__help{ margin-bottom:clamp(8px, .7vw, 12px); }
-.bb-step__head{ padding-bottom:clamp(8px, .8vw, 14px); }
+
 .bb-form__final{ margin-top:clamp(18px, 1.7vw, 30px); }
 
 /* --- Request: the list of directions folded into a field-like button -------------- */
@@ -2315,7 +2123,7 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
 }
 .bb-picker__toggle:hover{ border-color:rgba(18,18,18,.38); }
 .bb-picker__toggle:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
-.bb-picker__toggle.is-filled{ color:var(--ink); }
+
 .bb-picker__chev{
   flex:0 0 auto;
   width:.6em;
@@ -2373,16 +2181,6 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
 .bb-picker--open .bb-picker__clear--outside{ display:none !important; }
 .bb-picker--live.bb-picker--open .bb-picker__done{ display:flex; align-items:center; gap:clamp(16px, 1.6vw, 28px); }
 
-.bb-step__head{ column-gap:clamp(14px, 1.4vw, 28px); }
-.bb-step__no{
-  --sol-no:clamp(30px, 2.4vw, 46px);
-  width:var(--sol-no);
-  height:var(--sol-no);
-  font-size:clamp(10px, .6vw, 13px);
-  font-weight:600;
-  letter-spacing:.1em;
-}
-
 /* the contact facts: lines no wider than the facts of the founder block on imholz.at (24 widths of the body text) */
 .bb-contact__facts{ max-width:calc(24 * var(--lede-fs)); }
 
@@ -2435,7 +2233,7 @@ textarea.bb-field__input{ min-height:6.4em; }
 
 /* the list of directions as a field of the same family */
 .bb-picker__toggle{ color:rgba(18, 18, 18, .55); }
-.bb-picker__toggle.is-filled{ color:var(--ink); }
+
 .bb-picker__summary span{ margin-top:.5em; }
 .bb-picker__close{
   padding:.8em 1.5em;
@@ -2708,7 +2506,6 @@ textarea.bb-field__input{ min-height:5.4em; }
   .bb-work-grid{ grid-template-columns:1fr; row-gap:clamp(14px, 3vw, 24px); }
 }
 
-
 /* --- Request form: one voice for the type sizes ------------------------------------------------
    what is typed or read is the size of the page text; captions are the size of the section labels */
 .bb-field__label,
@@ -2872,8 +2669,7 @@ fieldset.bb-form__pick > legend{ font-size:var(--label-fs); font-weight:400; let
 .bb-picker__toggle[aria-invalid="true"]{ border-color:#a33a2a; }
 
 /* the closed list shows its prompt in the same size as the text typed into the other fields */
-.bb-picker__toggle:not(.is-filled) .bb-picker__label,
-.bb-picker__toggle.is-filled .bb-picker__label{ font-size:inherit; }
+.bb-picker__toggle:not(.is-filled) .bb-picker__label{ font-size:inherit; }
 
 /* the form speaks in two sizes only, the two of the design system:
    the text size of the page (--lede-fs) for everything read or typed, the size of the section labels (--label-fs)
@@ -2893,7 +2689,6 @@ fieldset.bb-form__pick > legend{ font-size:var(--label-fs); font-weight:400; let
    kept a rule below it. */
 .bb-contact__facts{ padding-right:0; border-top:0; }
 .bb-contact__facts > div{ border-bottom:0; border-top:1px solid var(--hairline-soft); padding-right:var(--rule-inset); }
-
 
 /* the fields are tall enough to be hit with a finger (44 px at least) and to breathe */
 .bb-field__input:not(textarea),
