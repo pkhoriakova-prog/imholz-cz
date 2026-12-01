@@ -394,10 +394,14 @@ body > main{
 .bb-copy--hero{
   margin:0;
   max-width:36em;
+  text-wrap:balance;
   color:var(--ink-muted);
   font-size:var(--lede-fs);
   line-height:var(--lede-lh);
   font-weight:400;
+}
+@media (min-width:1151px) and (max-width:1439px){
+  .bb-copy--hero{ font-size:12px; text-wrap:pretty; }
 }
 /* Underlined uppercase text link — reference_02's interactive treatment. */
 /* Every step off the page is the same object: the words, an arrow standing
@@ -936,17 +940,15 @@ body > main{
   padding-left:var(--rule-inset);
 }
 
-/* Keep the heading in a narrower column so it wraps naturally. */
+/* The short invitation stays on one line. */
 .bb-heading--contact{
   margin:0;
   max-width:none;
+  white-space:nowrap;
   font-size:var(--sec-fs);
   line-height:var(--sec-lh);
   font-weight:500;
   letter-spacing:-.018em;
-}
-@media (min-width:1151px){
-  .bb-heading--contact span{ display:block; white-space:nowrap; }
 }
 /* the address on the left, the invitation on the right, both on the measure
    the sentence above them is set to */
@@ -972,6 +974,9 @@ body > main{
   .bb-contact__body{ padding-left:0; }
   .bb-heading--contact{ max-width:18em; }
   .bb-contact__act{ grid-column:1; padding-left:0; }
+}
+@media (max-width:420px){
+  .bb-heading--contact{ font-size:clamp(20px, 6vw, 26px); }
 }
 
 /* --- the address: a filled block in the ink of the page, not the green the
@@ -1111,6 +1116,32 @@ body > main{
   font-size:var(--lede-fs);
   line-height:1.45;
 }
+/* membership: the badge on the column's left edge, its caption to the right */
+.bb-site-footer__member{
+  display:flex;
+  align-items:center;
+  gap:clamp(14px, 1.1vw, 22px);
+  margin-top:clamp(26px, 2.6vw, 52px);
+  text-decoration:none;
+}
+.bb-site-footer__member-logo{
+  --badge:clamp(60px, 4.2vw, 80px);
+  display:block;
+  flex:none;
+  width:var(--badge);
+  height:auto;
+  /* the file has an empty margin round the ring: pull the ring onto the column's left edge */
+  margin:calc(var(--badge) * -.07) 0 calc(var(--badge) * -.07) calc(var(--badge) * -.07);
+  filter:brightness(0) invert(1);
+  opacity:.85;
+}
+.bb-site-footer__member-label{
+  max-width:18ch;
+  margin:0;
+  color:rgba(255,255,255,.55);
+  font-size:var(--label-fs);
+  line-height:1.4;
+}
 
 .bb-section-label--footer{
   margin:0 0 clamp(16px, 1.5vw, 30px);
@@ -1139,8 +1170,14 @@ body > main{
 }
 .bb-foot-list a:hover,
 .bb-foot-list a:focus-visible{ color:var(--paper); }
-.bb-foot-list .bb-site-footer__social{ display:inline-flex; align-items:center; }
-.bb-site-footer__social svg{ display:block; width:21px; height:21px; }
+/* social links as on imholz.at: bare icons in the contacts list. The press area is pulled back by
+   its own padding, so the icons keep the list's left edge and row spacing. Sizes are optical: the
+   solid LinkedIn square is drawn smaller, the low YouTube plate larger; the gaps between them are equal. */
+.bb-foot-list .bb-site-footer__socials{ display:flex; margin:-12px 0 -12px -11px; }
+.bb-foot-list .bb-site-footer__social{ display:inline-flex; align-items:center; height:44px; padding-inline:11px; }
+.bb-site-footer__social svg{ display:block; width:19px; height:19px; }
+.bb-site-footer__social:nth-child(2) svg{ width:21px; height:21px; margin-inline:-1px; } /* its outline sits 1px inside the box */
+.bb-site-footer__social:nth-child(3) svg{ width:22px; height:22px; }
 
 /* the drawing: full width, closing the sheet. No rule above it — the drawing
    is the close of the page, and a line across the top of it only fences the
@@ -1149,6 +1186,7 @@ body > main{
 .bb-site-footer__art{
   line-height:0;
   margin-top:clamp(-120px, -6vw, -40px);
+  z-index:0;
 }
 .bb-site-footer__drawing{
   display:block;
@@ -1163,18 +1201,21 @@ body > main{
                      border-bottom:1px solid rgba(255,255,255,.07); }
   .bb-foot-cell + .bb-foot-cell{ border-left:none; }
   .bb-foot-cell:nth-child(3){ border-left:1px solid rgba(255,255,255,.07); }
+  /* the membership stands to the right of the logo and its line, on the same half as the contacts */
+  .bb-foot-cell--brand{ display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; align-content:start; padding-right:0; }
+  .bb-foot-cell--brand > .bb-site-footer__brand-link{ grid-column:1; grid-row:1; justify-self:start; }
+  .bb-foot-cell--brand > .bb-copy--footer-brand{ grid-column:1; grid-row:2; padding-right:12px; }
+  .bb-foot-cell--brand > .bb-site-footer__member{ grid-column:2; grid-row:1 / 3; align-self:end; margin-top:0; padding-left:12px; padding-bottom:5px; gap:7px; /* the caption sits close to its badge on smaller screens */ }
+  /* two columns of cells here, so the sheet is ruled on halves too: no rule runs through the caption */
+  .bb-site-footer__rules{ grid-template-columns:repeat(2, 1fr); }
+  .bb-site-footer__rules i:nth-child(3){ display:none; }
+  .bb-foot-cell:nth-child(2){ padding-left:0; }
 }
 
 /* two columns on the phone as well: the menu on the left, contacts and documents on the right */
 @media (max-width:620px){
-  .bb-foot-cell:nth-child(2){ padding-left:0; }
   .bb-foot-cell:nth-child(3){ padding-left:12px; padding-right:0; }
   .bb-foot-list a{ overflow-wrap:anywhere; }
-}
-
-@media (max-width:768px){
-  .bb-site-footer__rules{ grid-template-columns:repeat(2, 1fr); }
-  .bb-site-footer__rules i:nth-child(3){ display:none; }
 }
 
 
@@ -1210,6 +1251,11 @@ body > main{
 .bb-block__intro .bb-section-label{ position:absolute; left:0; top:0; }
 .bb-block__head{ margin-left:calc(33.3333% + var(--rule-inset)); }
 .bb-block__head .bb-copy--section{ max-width:36em; text-wrap:pretty; }
+@media (min-width:1151px) and (max-width:1600px){
+  .bb-copy--section,
+  .bb-block__head .bb-copy--section,
+  .bb-numbers__head .bb-copy--section{ max-width:31em; }
+}
 .bb-heading--block{ max-width:min(19em, 100%); }
 .bb-block__body{ margin-top:var(--gap-block-media); }
 @media (max-width:1150px){
@@ -1723,7 +1769,16 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
   cursor:pointer;
 }
 .bb-consent input{ flex:0 0 auto; margin:.15em 0 0; accent-color:var(--green); width:1.1em; height:1.1em; }
-.bb-consent a{ color:var(--ink); text-decoration:underline; text-underline-offset:2px; }
+.bb-consent a{
+  color:var(--ink);
+  text-decoration:underline;
+  text-decoration-color:rgba(18,18,18,.4);
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  transition:color .2s ease, text-decoration-color .2s ease;
+}
+.bb-consent a:hover,
+.bb-consent a:focus-visible{ color:var(--green); text-decoration-color:currentColor; }
 
 .bb-form__actions{
   display:flex;
@@ -2156,8 +2211,18 @@ textarea.bb-field__input{ resize:vertical; min-height:5.2em; }
   text-transform:uppercase;
 }
 .bb-contact__facts dd{ margin:0; color:var(--ink); font-size:var(--lede-fs); line-height:var(--lede-lh); }
-.bb-contact__facts a{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
-.bb-contact__facts a:hover{ color:var(--green); }
+.bb-contact__facts a{
+  color:var(--ink);
+  text-decoration:underline;
+  text-decoration-color:rgba(18,18,18,.4);
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  overflow-wrap:anywhere;
+  transition:color .2s ease, text-decoration-color .2s ease;
+}
+.bb-contact__facts a:hover,
+.bb-contact__facts a:focus-visible{ color:var(--green); text-decoration-color:currentColor; }
+.bb-contact__facts a:focus-visible{ outline:2px solid var(--green); outline-offset:3px; }
 
 .bb-form{
   background:none;
@@ -2672,7 +2737,7 @@ fieldset.bb-form__pick > legend{ font-size:var(--label-fs); font-weight:400; let
 /* --- "Váš projekt": a building from outside, then from inside, with notes (the Announcement of imholz.at) ---
    The frame is pinned while the page is scrolled; on narrower screens the two pictures follow one another
    and the notes become a list under each. */
-.bb-solutions{ --sol-foot:clamp(30px, 3vw, 64px); padding-bottom:var(--sol-foot); }
+.bb-solutions{ padding-bottom:0; }
 .bb-solutions::before{ content:none; }
 .bb-solutions > .bb-shell{ position:relative; z-index:1; }
 .bb-solutions__link{ margin-top:var(--gap-text-link); }
@@ -2688,6 +2753,7 @@ fieldset.bb-form__pick > legend{ font-size:var(--label-fs); font-weight:400; let
   z-index:1;
   height:calc(100vh - var(--header-h));
   padding-block:clamp(10px, 1.4vh, 20px);
+  background:var(--paper);
 }
 .bb-solutions__figure{ display:flex; flex-flow:column; height:100%; margin:0; }
 .bb-solutions__frame{ position:relative; flex:1 1 auto; min-height:0; overflow:hidden; }
@@ -2703,7 +2769,7 @@ fieldset.bb-form__pick > legend{ font-size:var(--label-fs); font-weight:400; let
 }
 .bb-scene--in{ opacity:var(--in-on, 0); will-change:opacity; }
 .bb-scene--in .bb-scene__view{ --view-scale:.94; transform-origin:50% 56%; }
-.bb-disclosure--scene{ display:none; }
+.bb-disclosure.bb-disclosure--scene{ display:block; }
 
 /* the notes: a small mark on the picture, a thin leader, a card */
 .bb-annots{ position:absolute; inset:0; margin:0; padding:0; list-style:none; }
@@ -2773,7 +2839,7 @@ fieldset.bb-form__pick > legend{ font-size:var(--label-fs); font-weight:400; let
   .bb-scene{ position:static; opacity:1 !important; }
   .bb-scene--in{ margin-top:var(--gap-block-media); }
   .bb-scene__view{ position:relative; inset:auto; transform:none !important; }
-  .bb-disclosure--scene{ display:block; margin-top:12px; color:var(--ink-muted); font-size:12px; line-height:1.45; }
+  .bb-disclosure.bb-disclosure--scene{ position:static; max-width:none; margin-top:12px; padding:0; background:none; color:var(--ink-muted); font-size:12px; line-height:1.45; }
   .bb-annots{
     position:static;
     display:grid;
@@ -2798,13 +2864,6 @@ fieldset.bb-form__pick > legend{ font-size:var(--label-fs); font-weight:400; let
   .bb-annot__card{ padding:clamp(24px, 2.2vw, 46px) clamp(22px, 2vw, 42px); }
   .bb-annot__title{ font-size:17px; }
   .bb-annot__text{ font-size:14px; }
-}
-
-/* wide: the white section ends on the lower edge of the picture, so the sheet rules end behind it
-   and are not seen running out into empty white space */
-@media (min-width:1151px){
-  .bb-solutions{ padding-bottom:0; }
-  .bb-solutions__stage{ padding-bottom:0; }
 }
 
 /* --- Request form: the kind of request (from the catalogue / made to measure or advice) ------ */
@@ -2856,7 +2915,7 @@ textarea.bb-field__input{ padding-block:clamp(12px, .9vw, 16px); }
 .bb-copy--section,
 .bb-copy--card,
 .bb-annot__text{ text-wrap:pretty; }
-.bb-copy--work{ max-width:22em; }
+.bb-copy--work{ max-width:22em; text-wrap:balance; }
 
 /* one height for every field of the form: the inputs and the closed list use the same variable */
 .bb-form{ --field-h:clamp(44px, 2.5vw, 52px); }
@@ -3118,7 +3177,9 @@ textarea.bb-field__input{ padding-block:clamp(12px, .9vw, 16px); }
   color:var(--green); font-size:clamp(18px, 1.45vw, 32px); font-weight:500; letter-spacing:-.01em; white-space:nowrap; }
 .bb-ticker__item:nth-child(even){ color:var(--ink-muted); }
 .bb-ticker__item::after{ content:"\2217"; color:var(--green); }
-.bb-ticker:hover .bb-ticker__list{ animation-play-state:paused; }
+.bb-ticker__item a{ color:inherit; text-decoration:none; text-underline-offset:.2em; }
+.bb-ticker:hover .bb-ticker__list,
+.bb-ticker:has(a:focus-visible) .bb-ticker__list{ animation-play-state:paused; }
 @keyframes bb-ticker{ to{ transform:translateX(-100%); } }
 @media (prefers-reduced-motion:reduce){
   .bb-ticker__list{ animation:none; flex:1 1 auto; flex-wrap:wrap; }
