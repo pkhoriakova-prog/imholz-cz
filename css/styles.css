@@ -480,7 +480,7 @@ body > main{
   transition:transform .32s cubic-bezier(.2,.7,.25,1);
 }
 :root{
-  --arrow:url("../images/icons/arrow.svg");
+  --arrow:url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIyIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPg0KICA8cGF0aCBkPSJNNCAxMmgxNU0xMyA2bDYgNi02IDYiLz4NCjwvc3ZnPg0K");
 }
 .bb-link-underline:hover,
 .bb-link-underline:focus-visible{ color:var(--green); }
@@ -509,6 +509,7 @@ body > main{
   background:var(--hairline-soft);
 }
 
+.bb-hero__figure--top .bb-hero__image{ object-position:center top; }
 .bb-hero__figure--school .bb-hero__image,
 .bb-hero__figure--bottom .bb-hero__image{
   object-position:center bottom;
@@ -1006,8 +1007,8 @@ body > main{
 .bb-mail-button__icon{
   display:block;
   background:currentColor;
-  -webkit-mask:url("../images/icons/envelope.svg") center / contain no-repeat;
-  mask:url("../images/icons/envelope.svg") center / contain no-repeat;
+  -webkit-mask:url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB2aWV3Qm94PSIyLjMgNS4zIDE5LjQgMTMuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMTkuNCIgaGVpZ2h0PSIxMy40Ij4KICAgICAgICAgICAgICA8cGF0aCBkPSJNMyA2aDE4djEySDN6Ii8+CiAgICAgICAgICAgICAgPHBhdGggZD0iTTMgN2w5IDYuNUwyMSA3Ii8+CiAgICAgICAgICAgIDwvc3ZnPgo=") center / contain no-repeat;
+  mask:url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB2aWV3Qm94PSIyLjMgNS4zIDE5LjQgMTMuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMTkuNCIgaGVpZ2h0PSIxMy40Ij4KICAgICAgICAgICAgICA8cGF0aCBkPSJNMyA2aDE4djEySDN6Ii8+CiAgICAgICAgICAgICAgPHBhdGggZD0iTTMgN2w5IDYuNUwyMSA3Ii8+CiAgICAgICAgICAgIDwvc3ZnPgo=") center / contain no-repeat;
   width:1.25em;
   height:1.25em;
   flex:0 0 auto;
@@ -1024,16 +1025,16 @@ body > main{
   overflow-wrap:anywhere;
 }
 .bb-mail-button__icon--location{
-  -webkit-mask-image:url("../images/icons/button-location.svg");
-  mask-image:url("../images/icons/button-location.svg");
+  -webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDIxczctNyA3LTEyYTcgNyAwIDAgMC0xNCAwYzAgNSA3IDEyIDcgMTJaIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSI5IiByPSIyLjUiLz48L3N2Zz4NCg==");
+  mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDIxczctNyA3LTEyYTcgNyAwIDAgMC0xNCAwYzAgNSA3IDEyIDcgMTJaIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSI5IiByPSIyLjUiLz48L3N2Zz4NCg==");
 }
 .bb-mail-button__icon--phone{
-  -webkit-mask-image:url("../images/icons/button-phone.svg");
-  mask-image:url("../images/icons/button-phone.svg");
+  -webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0ibTUgMyA0LTEgMiA1LTMgMmMxLjUgMy41IDMuNSA1LjUgNyA3bDItMyA1IDItMSA0Yy0uNSAyLTIgMy00IDJDOSAxOSA1IDE1IDMgN2MtLjUtMiAwLTMgMi00WiIvPjwvc3ZnPg0K");
+  mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0ibTUgMyA0LTEgMiA1LTMgMmMxLjUgMy41IDMuNSA1LjUgNyA3bDItMyA1IDItMSA0Yy0uNSAyLTIgMy00IDJDOSAxOSA1IDE1IDMgN2MtLjUtMiAwLTMgMi00WiIvPjwvc3ZnPg0K");
 }
 .bb-mail-button__icon--linkedin{
-  -webkit-mask-image:url("../images/icons/button-linkedin.svg");
-  mask-image:url("../images/icons/button-linkedin.svg");
+  -webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgM2gxOHYxOEgzWiBNNyAxMHY3IE0xMSAxN3YtNyBNMTEgMTNhMyAzIDAgMCAxIDYgMHY0Ii8+PGNpcmNsZSBjeD0iNyIgY3k9IjciIHI9Ii43IiBmaWxsPSIjMDAwIiBzdHJva2U9Im5vbmUiLz48L3N2Zz4NCg==");
+  mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgM2gxOHYxOEgzWiBNNyAxMHY3IE0xMSAxN3YtNyBNMTEgMTNhMyAzIDAgMCAxIDYgMHY0Ii8+PGNpcmNsZSBjeD0iNyIgY3k9IjciIHI9Ii43IiBmaWxsPSIjMDAwIiBzdHJva2U9Im5vbmUiLz48L3N2Zz4NCg==");
 }
 
 /* --- Footer -------------------------------------------------------------
@@ -1293,6 +1294,8 @@ body > main{
   object-fit:cover;
   transition:transform .5s cubic-bezier(.2,.7,.25,1);
 }
+/* an upright photograph in a wide frame: held low, where the floor and the steps are */
+.bb-insight__media--floor img{ object-position:center 85%; }
 .bb-insight__media--bottom img{ object-position:center bottom; }
 .bb-insight__media:hover img,
 .bb-insight__media:focus-visible img{ transform:scale(1.04); }
@@ -1384,8 +1387,8 @@ body > main{
   width:.75em;
   height:.5em;
   background:currentColor;
-  -webkit-mask:url("../images/icons/chevron-down.svg") center / contain no-repeat;
-  mask:url("../images/icons/chevron-down.svg") center / contain no-repeat;
+  -webkit-mask:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMCA2Ij48cGF0aCBkPSJNMSAxbDQgNCA0LTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjMiLz48L3N2Zz4=") center / contain no-repeat;
+  mask:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMCA2Ij48cGF0aCBkPSJNMSAxbDQgNCA0LTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjMiLz48L3N2Zz4=") center / contain no-repeat;
   transition:transform .22s ease;
 }
 .bb-lang[open] .bb-lang__chevron{ transform:rotate(180deg); }
