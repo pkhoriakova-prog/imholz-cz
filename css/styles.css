@@ -509,7 +509,6 @@ body > main{
   background:var(--hairline-soft);
 }
 
-.bb-hero__figure--top .bb-hero__image{ object-position:center top; }
 .bb-hero__figure--school .bb-hero__image,
 .bb-hero__figure--bottom .bb-hero__image{
   object-position:center bottom;
