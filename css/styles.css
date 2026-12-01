@@ -1296,6 +1296,7 @@ body > main{
 }
 /* an upright photograph in a wide frame: held low, where the floor and the steps are */
 .bb-insight__media--floor img{ object-position:center 85%; }
+.bb-insight__media--top img{ object-position:center top; }
 .bb-insight__media--bottom img{ object-position:center bottom; }
 .bb-insight__media:hover img,
 .bb-insight__media:focus-visible img{ transform:scale(1.04); }
