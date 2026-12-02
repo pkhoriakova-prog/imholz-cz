@@ -3011,3 +3011,92 @@ textarea.bb-field__input{ padding-block:clamp(12px, .9vw, 16px); }
 /* The contact sections are reached from buttons; the jump lands at the section edge. */
 .bb-pillars[id],
 .bb-contact[id]{ scroll-margin-top:0; }
+
+/* --- IM HOLZ CZ: page "Pro dodavatele" ----------------------------------------------------- */
+.bb-supplier-cards{ grid-template-columns:repeat(3, 1fr); }
+.bb-card--step .bb-heading--card{ margin-top:0; }
+@media (max-width:1150px){
+  .bb-supplier-cards{ grid-template-columns:repeat(2, 1fr); }
+}
+@media (max-width:640px){
+  .bb-supplier-cards{ grid-template-columns:1fr; }
+}
+/* A white block after the white hero gets a hairline on its top edge. */
+.bb-block.bb-pillars--plain::before{ content:""; position:absolute; top:0; left:0; right:0; height:1px; background:var(--rule); }
+/* the file field of the supplier form */
+.bb-field--files .bb-field__input{ padding:clamp(10px,.8vw,14px) clamp(12px,1vw,18px); font-size:var(--lede-fs); height:auto; }
+
+/* --- Supplier form: file field (several files, added one after another) ------------------------- */
+.bb-drop{
+  position:relative; display:flex; align-items:center; flex-wrap:wrap;
+  gap:clamp(14px,1.6vw,28px); padding:clamp(12px,1vw,18px);
+  background:#fff; border:1px solid rgba(18,18,18,.18);
+}
+.bb-drop--over{ border-color:var(--green); }
+.bb-drop:focus-within{ border-color:var(--green); }
+.bb-drop__input:focus, .bb-drop__input:focus-visible{ outline:none; }
+.bb-drop__input{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:0; }
+.bb-drop__hint{ color:var(--ink-muted); font-size:calc(var(--lede-fs) * .9); line-height:1.4; }
+.bb-drop__list{ list-style:none; margin:0; padding:0; }
+.bb-drop__list li{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:.6em 0; border-bottom:1px solid var(--hairline-soft); font-size:var(--lede-fs); line-height:1.4;
+}
+.bb-drop__name{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bb-drop__size{ color:var(--ink-muted); margin-left:.6em; white-space:nowrap; }
+.bb-drop__remove{
+  flex:0 0 auto; min-width:44px; min-height:44px; background:none; border:0; cursor:pointer;
+  color:var(--ink); font-size:var(--label-fs); letter-spacing:.1em; text-transform:uppercase; text-decoration:underline; text-underline-offset:3px;
+}
+.bb-drop__remove:hover{ color:var(--green); }
+
+/* neater file field: a quiet outlined button, a small plain "remove" */
+.bb-drop__list li{ padding:.35em 0; }
+.bb-drop__remove{
+  min-width:0; min-height:44px; padding:0 .2em; text-transform:none; letter-spacing:0;
+  font-size:calc(var(--lede-fs) * .9); color:var(--ink-muted); text-decoration:none;
+  border-bottom:1px solid transparent; align-self:center;
+}
+.bb-drop__remove:hover, .bb-drop__remove:focus-visible{ color:var(--green); text-decoration:underline; text-underline-offset:3px; }
+.bb-drop__btn{ flex:0 0 auto; pointer-events:none; }
+.bb-drop:hover .bb-drop__btn{ background:var(--green); }
+.bb-drop--over{ border-color:var(--green); }
+/* the file button is secondary: outlined, the primary black one is the send button */
+.bb-drop .bb-drop__btn{ background:transparent; color:var(--ink); border:1px solid var(--ink); padding:.7em 1.15em; }
+.bb-drop:hover .bb-drop__btn{ background:var(--ink); color:#fff; }
+.bb-drop__remove{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; font-size:var(--lede-fs); font-weight:500; }
+.bb-drop__remove:hover, .bb-drop__remove:focus-visible{ color:var(--green); }
+
+
+/* the photo credit sits on the picture, bottom right (as the disclosure of the home page) */
+.bb-disclosure.bb-disclosure--right{ left:auto; right:clamp(14px, 1.15vw, 24px); }
+.bb-disclosure a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
+@media (max-width:640px){ .bb-disclosure.bb-disclosure--right{ text-align:left; } }
+
+/* the consent line sits closer to the field above and to the send button (all request forms) */
+.bb-drop__list:empty{ display:none; }
+.bb-form__final{ margin-top:calc(var(--gap-title-text) - var(--gap-para) - 8px); }
+.bb-form__final .bb-form__actions{ margin-top:calc(var(--gap-text-link) - var(--gap-para) - 8px); }
+
+/* the file field looks like the other fields: one flat box of the same height, the button is a quiet segment on its left */
+.bb-drop{ padding:0; gap:0; min-height:var(--field-h, 48px); align-items:stretch; border-color:rgba(18,18,18,.18); }
+.bb-drop .bb-drop__btn{
+  align-self:stretch; display:inline-flex; align-items:center; gap:0; padding:0 clamp(14px,1.2vw,20px);
+  background:var(--paper-warm); color:var(--ink); border:0; border-right:1px solid rgba(18,18,18,.18);
+  font-size:var(--lede-fs); font-weight:500; letter-spacing:0; text-transform:none;
+}
+.bb-drop .bb-drop__btn .bb-contact-form-icon{ display:none; }
+.bb-drop:hover .bb-drop__btn{ background:var(--hairline-soft); color:var(--ink); }
+.bb-drop__hint{ align-self:center; padding:6px clamp(12px,1vw,18px); font-size:var(--lede-fs); color:var(--ink-muted); line-height:1.35; }
+.bb-drop__remove{ font-size:var(--lede-fs); }
+/* the chosen files sit right under the field (the flex gap of the field is taken back) */
+.bb-field--files .bb-drop__list{ margin-top:calc(-1 * var(--gap-label-title) + 2px); }
+.bb-field--files .bb-drop__list li{ padding:0; }
+/* no rule after every file: the files are one group, closed by a single line */
+.bb-field--files .bb-drop__list li{ border-bottom:0; }
+.bb-field--files .bb-drop__list:not(:empty){ border-bottom:1px solid var(--hairline-soft); padding-bottom:6px; }
+/* file rows: even rhythm, a little air under the field, a little before the closing line */
+.bb-field--files .bb-drop__list{ margin-top:calc(-1 * var(--gap-label-title) + 8px); }
+.bb-field--files .bb-drop__list li{ min-height:38px; }
+.bb-field--files .bb-drop__remove{ min-height:38px; }
+.bb-field--files .bb-drop__list:not(:empty){ padding-bottom:8px; }

@@ -557,3 +557,83 @@
   if (!inImg.complete) inImg.addEventListener('load', onScroll);
   paint();
 })();
+
+/* Supplier form (page "Pro dodavatele"): the same errors next to the field; not connected to e-mail yet. */
+(function () {
+  var form = document.getElementById('supplier-form');
+  if (!form) return;
+  var status = form.querySelector('.bb-form__status');
+  function err(el) { var id = el.getAttribute('aria-describedby'); return id ? document.getElementById(id) : null; }
+  function show(el, text) { var p = err(el); el.setAttribute('aria-invalid', 'true'); if (p) { p.textContent = text; p.hidden = false; } }
+  function clear(el) { var p = err(el); el.removeAttribute('aria-invalid'); if (p) { p.textContent = ''; p.hidden = true; } }
+  Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (el) {
+    el.addEventListener('input', function () { clear(el); });
+    el.addEventListener('change', function () { clear(el); });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var rules = [
+      ['s-name', function (v) { return v ? '' : 'Vyplňte prosím jméno a příjmení.'; }],
+      ['s-company', function (v) { return v ? '' : 'Vyplňte prosím název firmy.'; }],
+      ['s-email', function (v) {
+        if (!v) return 'Vyplňte prosím e-mail.';
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Zadejte e-mail ve tvaru jmeno@firma.cz.';
+      }],
+      ['s-msg', function (v) { return v ? '' : 'Popište prosím svou nabídku.'; }]
+    ];
+    var first = null;
+    rules.forEach(function (r) {
+      var el = document.getElementById(r[0]);
+      var m = r[1](el.value.trim());
+      if (m) { show(el, m); if (!first) first = el; } else { clear(el); }
+    });
+    if (first) { first.focus(); return; }
+    var consent = form.querySelector('.bb-consent input');
+    if (!consent.checked) { show(consent, 'Pro odeslání potřebujeme váš souhlas se zpracováním údajů.'); consent.focus(); return; }
+    status.textContent = 'Testovací verze: formulář zatím není propojen s e-mailem, data se neodesílají.';
+    status.hidden = false;
+  });
+})();
+
+/* Supplier form: files are added one after another (a new choice does not replace the earlier one), each can be removed. */
+(function () {
+  var input = document.getElementById('s-files');
+  var list = document.getElementById('s-files-list');
+  var drop = document.getElementById('s-drop');
+  if (!input || !list || !window.DataTransfer) return;
+  var err = document.getElementById('serr-files');
+  var MAX_FILES = 10, MAX_BYTES = 10 * 1024 * 1024;
+  var files = [];
+  function size(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' kB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB'; }
+  function message(t) { err.textContent = t; err.hidden = !t; }
+  function sync() {
+    var dt = new DataTransfer();
+    files.forEach(function (f) { dt.items.add(f); });
+    input.files = dt.files;
+    list.textContent = '';
+    files.forEach(function (f, i) {
+      var li = document.createElement('li');
+      var name = document.createElement('span'); name.className = 'bb-drop__name'; name.textContent = f.name;
+      var sz = document.createElement('span'); sz.className = 'bb-drop__size'; sz.textContent = size(f.size);
+      var left = document.createElement('span'); left.style.minWidth = '0'; left.style.display = 'flex'; left.appendChild(name); left.appendChild(sz);
+      var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'bb-drop__remove'; rm.textContent = 'Odebrat';
+      rm.setAttribute('aria-label', 'Odebrat soubor ' + f.name);
+      rm.addEventListener('click', function () { files.splice(i, 1); message(''); sync(); });
+      li.appendChild(left); li.appendChild(rm); list.appendChild(li);
+    });
+  }
+  input.addEventListener('change', function () {
+    var added = Array.prototype.slice.call(input.files), problem = '';
+    added.forEach(function (f) {
+      var dup = files.some(function (g) { return g.name === f.name && g.size === f.size; });
+      if (dup) return;
+      if (f.size > MAX_BYTES) { problem = 'Soubor „' + f.name + '“ je větší než 10 MB.'; return; }
+      if (files.length >= MAX_FILES) { problem = 'Najednou můžete přiložit nejvýše 10 souborů.'; return; }
+      files.push(f);
+    });
+    message(problem);
+    sync();
+  });
+  ['dragenter', 'dragover'].forEach(function (e) { drop.addEventListener(e, function () { drop.classList.add('bb-drop--over'); }); });
+  ['dragleave', 'drop'].forEach(function (e) { drop.addEventListener(e, function () { drop.classList.remove('bb-drop--over'); }); });
+})();
