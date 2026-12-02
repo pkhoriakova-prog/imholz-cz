@@ -2537,7 +2537,7 @@ fieldset.bb-form__pick > legend{ font-size:var(--label-fs); font-weight:400; let
 /* --- "Váš projekt": a building from outside, then from inside, with notes (the Announcement of imholz.at) ---
    The frame is pinned while the page is scrolled; on narrower screens the two pictures follow one another
    and the notes become a list under each. */
-.bb-solutions{ padding-bottom:0; }
+.bb-solutions{ padding-bottom:0; --annot-w:clamp(250px, 15.63vw, 340px); } /* 300px at 1920 */
 .bb-solutions::before{ content:none; }
 .bb-solutions > .bb-shell{ position:relative; z-index:1; }
 .bb-solutions__link{ margin-top:var(--gap-text-link); }
@@ -2579,9 +2579,14 @@ fieldset.bb-form__pick > legend{ font-size:var(--label-fs); font-weight:400; let
   left:var(--x);
   display:flex;
   align-items:center;
-  max-width:min(300px, 30%);
+  max-width:var(--annot-w);
 }
-.bb-annot--left{ flex-flow:row-reverse; width:min(300px, 30%); transform:translate3d(-100%, 0, 0); }
+.bb-annot--left{ flex-flow:row-reverse; width:var(--annot-w); transform:translate3d(-100%, 0, 0); }
+/* the first note stands to the left of the building only where there is room; on narrower screens it turns to the right, from the facade slats */
+@media (min-width:1151px) and (max-width:1499px){
+  .bb-annot--left.bb-annot--flip{ flex-flow:row; width:auto; transform:none; }
+  .bb-annot--left.bb-annot--flip .bb-annot__leader{ transform-origin:0% 50%; }
+}
 .bb-annot--left .bb-annot__leader{ transform-origin:100% 50%; }
 .bb-annot__mark{
   position:relative;
@@ -2610,7 +2615,7 @@ fieldset.bb-form__pick > legend{ font-size:var(--label-fs); font-weight:400; let
 .bb-annot__card{
   flex:1 1 auto;
   min-width:0;
-  padding:12px 14px 14px;
+  padding:clamp(8px, .63vw, 14px) clamp(9px, .73vw, 16px) clamp(9px, .73vw, 16px);
   background:var(--paper);
   border:1px solid var(--hairline);
   opacity:0;
@@ -2629,6 +2634,10 @@ fieldset.bb-form__pick > legend{ font-size:var(--label-fs); font-weight:400; let
 .bb-annot:nth-child(3)[data-shown="true"] .bb-annot__mark{ transition-delay:.14s; }
 .bb-annot:nth-child(3)[data-shown="true"] .bb-annot__leader{ transition-delay:.2s; }
 .bb-annot:nth-child(3)[data-shown="true"] .bb-annot__card{ transition-delay:.26s; }
+
+.bb-annot:nth-child(4)[data-shown="true"] .bb-annot__mark{ transition-delay:.21s; }
+.bb-annot:nth-child(4)[data-shown="true"] .bb-annot__leader{ transition-delay:.27s; }
+.bb-annot:nth-child(4)[data-shown="true"] .bb-annot__card{ transition-delay:.33s; }
 
 @media (max-width:1150px){
   .bb-solutions__track{ height:auto; }
@@ -2651,9 +2660,12 @@ fieldset.bb-form__pick > legend{ font-size:var(--label-fs); font-weight:400; let
   }
   .bb-annot,
   .bb-annot--left{ position:static; display:block; width:auto; max-width:none; transform:none; background:var(--paper); }
+  .bb-annot--left.bb-annot--narrow{ width:auto; }
   .bb-annot__mark,
   .bb-annot__leader{ display:none; }
   .bb-annot__card{ padding:16px; border:0; opacity:1; transform:none; }
+  .bb-annot__title,
+  .bb-annot__text{ font-size:var(--lede-fs); }
 }
 @media (max-width:767px){
   .bb-solutions__image{ aspect-ratio:3 / 2; }
@@ -2662,8 +2674,8 @@ fieldset.bb-form__pick > legend{ font-size:var(--label-fs); font-weight:400; let
   .bb-annot,
   .bb-annot--left{ display:flex; width:100%; border:1px solid var(--rule); }
   .bb-annot__card{ padding:clamp(24px, 2.2vw, 46px) clamp(22px, 2vw, 42px); }
-  .bb-annot__title{ font-size:17px; }
-  .bb-annot__text{ font-size:14px; }
+  .bb-annot__title{ font-size:var(--lede-fs); }
+  .bb-annot__text{ font-size:var(--lede-fs); line-height:var(--lede-lh); }
 }
 
 /* --- Request form: the kind of request (from the catalogue / made to measure or advice) ------ */

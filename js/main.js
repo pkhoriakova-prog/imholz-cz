@@ -485,7 +485,7 @@
   var pinned = window.matchMedia('(min-width: 1151px)');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var queued = false;
-  var DOOR_U = 0.540, DOOR_V = 0.640;
+  var DOOR_U = 0.500, DOOR_V = 0.700;
   var OUT_SETTLE = 0.055, SETTLED = 0.052, NOTES_OUT = 0.045, GO = 0.409, DISS0 = 0.570, DISS1 = 0.668, DEEP = 0.795, NOTES_IN = 0.805;
   var PUSH = 2.05, IN_FROM = 0.94, IN_TO = 1.10;
 
@@ -510,11 +510,11 @@
     var iw = img.naturalWidth || fallbackW, ih = img.naturalHeight || 941;
     var s = Math.max(fw / iw, fh / ih), dw = iw * s, dh = ih * s, ox = (fw - dw) / 2, oy = (fh - dh) / 2;
     notes.forEach(function (n) {
-      var u = parseFloat(n.getAttribute('data-u')), v = parseFloat(n.getAttribute('data-v'));
+      var u = parseFloat(n.getAttribute(window.innerWidth < 1500 && n.hasAttribute('data-u-narrow') ? 'data-u-narrow' : 'data-u')), v = parseFloat(n.getAttribute('data-v'));
       if (isNaN(u) || isNaN(v)) return;
       var x = cx + (ox + u * dw - cx) * scale, y = cy + (oy + v * dh - cy) * scale;
       n.style.setProperty('--x', Math.min(Math.max(x / fw * 100, 4), 96).toFixed(2) + '%');
-      n.style.setProperty('--y', Math.min(Math.max(y / fh * 100, 14), 86).toFixed(2) + '%');
+      n.style.setProperty('--y', Math.min(Math.max(y / fh * 100, 8), 86).toFixed(2) + '%');
     });
   }
   function place(scale) { var d = door(); put(notesOut, outImg, 1672, d.x * frame.clientWidth, d.y * frame.clientHeight, scale); }
