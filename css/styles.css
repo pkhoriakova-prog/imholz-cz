@@ -2750,6 +2750,7 @@ textarea.bb-field__input{ padding-block:clamp(12px, .9vw, 16px); }
   .bb-form{ padding:18px 14px; }
   .bb-form__grid{ grid-template-columns:minmax(0, 1fr); }
   .bb-contact__facts{ max-width:none; }
+  .bb-page--contacts .bb-contact__facts{ display:none; }
 }
 
 /* the service tiles on narrower screens, as the "Where We Work" tiles of imholz.at: one column, the text above and the drawing
@@ -2996,3 +2997,17 @@ textarea.bb-field__input{ padding-block:clamp(12px, .9vw, 16px); }
   .bb-ticker__list[aria-hidden]{ display:none; }
   .bb-ticker__item:nth-child(n+7){ display:none; }
 }
+
+/* --- IM HOLZ CZ: page "Kontakty" (the four cards of the Contact page of imholz.at) ------------
+   Cards on the page: icon, name, text, and the action pressed to the foot of the card. */
+.bb-contact-cards{ margin-top:var(--gap-block-media); }
+.bb-card--contact{ display:flex; flex-direction:column; align-items:flex-start; }
+.bb-card--contact .bb-copy--card{ margin-bottom:clamp(20px, 1.8vw, 34px); }
+.bb-contact-form-icon{ display:block; width:1.25em; height:1.25em; flex:0 0 auto; }
+
+/* A subtle rule separates the white contact details from the white hero. */
+#kontaktni-udaje::before{ content:""; }
+
+/* The contact sections are reached from buttons; the jump lands at the section edge. */
+.bb-pillars[id],
+.bb-contact[id]{ scroll-margin-top:0; }
