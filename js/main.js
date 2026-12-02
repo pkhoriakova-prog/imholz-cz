@@ -615,7 +615,7 @@
       var li = document.createElement('li');
       var name = document.createElement('span'); name.className = 'bb-drop__name'; name.textContent = f.name;
       var sz = document.createElement('span'); sz.className = 'bb-drop__size'; sz.textContent = size(f.size);
-      var left = document.createElement('span'); left.style.minWidth = '0'; left.style.display = 'flex'; left.appendChild(name); left.appendChild(sz);
+      var left = document.createElement('span'); left.className = 'bb-drop__file'; left.appendChild(name); left.appendChild(sz);
       var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'bb-drop__remove'; rm.textContent = 'Odebrat';
       rm.setAttribute('aria-label', 'Odebrat soubor ' + f.name);
       rm.addEventListener('click', function () { files.splice(i, 1); message(''); sync(); });

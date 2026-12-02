@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 40 40" fill="none" stroke="#014335" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
+  <path d="M21 27H6V6h26v21h-3"/>
+  <path d="M11 12h16M11 17h9M11 22h6"/>
+  <circle cx="25" cy="25" r="4.5"/>
+  <path d="M22.8 28.9L21.5 38l3.5-2 3.5 2-1.3-9.1"/>
+</svg>

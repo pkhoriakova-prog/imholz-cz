@@ -3100,3 +3100,38 @@ textarea.bb-field__input{ padding-block:clamp(12px, .9vw, 16px); }
 .bb-field--files .bb-drop__list li{ min-height:38px; }
 .bb-field--files .bb-drop__remove{ min-height:38px; }
 .bb-field--files .bb-drop__list:not(:empty){ padding-bottom:8px; }
+
+
+/* partner cards: the text keeps its own line length, so it is three lines on any width of the card */
+#spoluprace .bb-copy--section{ max-width:29.5em; }
+
+/* the file field on a phone: the button is a full-width bar, the hint under it (there is no dragging on a touch screen) */
+@media (max-width:640px){
+  .bb-drop{ flex-direction:column; align-items:stretch; }
+  .bb-drop .bb-drop__btn{ justify-content:center; min-height:48px; border-right:0; border-bottom:1px solid rgba(18,18,18,.18); }
+  .bb-drop__drag{ display:none; }
+  .bb-drop__hint{ padding:10px 14px 11px; font-size:calc(var(--lede-fs) * .92); text-align:left; }
+  .bb-field--files .bb-drop__list li{ min-height:44px; }
+  .bb-field--files .bb-drop__name{ white-space:normal; overflow-wrap:anywhere; }
+}
+
+/* a chosen file: the name and the size are one block, "Odebrat" stays at the right on the middle line */
+.bb-drop__file{ display:flex; align-items:baseline; min-width:0; }
+@media (max-width:640px){
+  .bb-drop__file{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .bb-drop__size{ margin-left:0; font-size:calc(var(--lede-fs) * .86); }
+  .bb-field--files .bb-drop__list li{ padding:6px 0; align-items:center; }
+  .bb-field--files .bb-drop__name{ white-space:normal; overflow-wrap:anywhere; line-height:1.3; }
+}
+@media (max-width:640px){ .bb-drop__hint{ align-self:stretch; text-align:left; } }
+/* phone: name | size | "Odebrat" in one line (a long name wraps inside its own part) */
+@media (max-width:640px){
+  .bb-drop__file{ display:contents; }
+  .bb-field--files .bb-drop__list li{ gap:10px; }
+  .bb-field--files .bb-drop__name{ flex:1 1 auto; min-width:0; }
+  .bb-field--files .bb-drop__size{ flex:0 0 auto; margin:0; font-size:calc(var(--lede-fs) * .9); white-space:nowrap; }
+}
+@media (max-width:640px){
+  .bb-field--files .bb-drop__remove{ min-height:44px; min-width:56px; padding:0 4px 0 8px; }
+  .bb-field--files .bb-drop__list li{ min-height:48px; }
+}

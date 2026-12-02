@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 40 40" fill="none" stroke="#014335" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
+  <path d="M7 9h26v25H7Z"/>
+  <path d="M7 16h26"/>
+  <path d="M13 6v6M27 6v6"/>
+  <path d="M14.8 23.6A5.5 5.5 0 0 1 25.2 23.6"/>
+  <path d="M25.6 20.5V24h-3.5"/>
+  <path d="M25.2 27.4A5.5 5.5 0 0 1 14.8 27.4"/>
+  <path d="M14.4 30.5V27h3.5"/>
+</svg>
