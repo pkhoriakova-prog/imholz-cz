@@ -466,96 +466,271 @@
   choice();
 })();
 
-/* "Váš projekt": two scenes on one pinned frame. The outside is driven into the glazing, the inside
-   comes up through it; the notes are placed from the pictures' own coordinates (data-u / data-v).
-   The same motion as the Announcement of imholz.at. */
+/* "Mezinárodní působení": the world map. Routes run from Prague; a tab brings a part of the world closer and
+   names its countries; the legend lists the parts, or the countries of the chosen part. Only the tabs switch:
+   pointing at the map or the legend just shows. */
 (function () {
-  var track = document.querySelector('.bb-solutions__track');
-  var stage = document.querySelector('.bb-solutions__stage');
-  var frame = document.querySelector('.bb-solutions__frame');
-  var out = document.querySelector('.bb-scene--out');
-  var inn = document.querySelector('.bb-scene--in');
-  if (!track || !stage || !frame || !out || !inn) return;
-  var outView = out.querySelector('.bb-scene__view');
-  var inView = inn.querySelector('.bb-scene__view');
-  var outImg = out.querySelector('.bb-scene__image');
-  var inImg = inn.querySelector('.bb-scene__image');
-  var notesOut = Array.prototype.slice.call(out.querySelectorAll('.bb-annot'));
-  var notesIn = Array.prototype.slice.call(inn.querySelectorAll('.bb-annot'));
-  var pinned = window.matchMedia('(min-width: 1151px)');
+  var plate = document.querySelector('.bb-world__plate');
+  if (!plate) return;
+  var all = function (sel) { return Array.prototype.slice.call(plate.querySelectorAll(sel)); };
+  var svg = plate.querySelector('.bb-world__svg');
+  var tabs = all('.bb-world__tab');
+  var points = all('.bb-world__point');
+  var countries = all('.bb-world__country');
+  var legend = plate.querySelector('.bb-world__legend-list');
+  var hub = plate.querySelector('.bb-world__point--hub');
+  var hubId = hub.getAttribute('data-id');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var queued = false;
-  var DOOR_U = 0.500, DOOR_V = 0.700;
-  var OUT_SETTLE = 0.055, SETTLED = 0.052, NOTES_OUT = 0.045, GO = 0.409, DISS0 = 0.570, DISS1 = 0.668, DEEP = 0.795, NOTES_IN = 0.805;
-  var PUSH = 2.05, IN_FROM = 0.94, IN_TO = 1.10;
 
-  function accel(t) { return Math.pow(t, 1.9); }
-  function smooth(t) { return t * t * (3 - 2 * t); }
-  function span(p, a, b) { if (p <= a) return 0; if (p >= b) return 1; return (p - a) / (b - a); }
-  function show(list, on) { list.forEach(function (n) { if (on) n.setAttribute('data-shown', 'true'); else n.removeAttribute('data-shown'); }); }
+  var byId = {};
+  points.forEach(function (p) { byId[p.getAttribute('data-id')] = p; });
+  function regionOf(id) { return byId[id].getAttribute('data-region'); }
 
-  function door() {
-    var fw = frame.clientWidth, fh = frame.clientHeight;
-    var iw = outImg.naturalWidth || 1672, ih = outImg.naturalHeight || 941;
-    if (!fw || !fh) return { x: DOOR_U, y: DOOR_V };
-    var s = Math.max(fw / iw, fh / ih);
-    var dw = iw * s, dh = ih * s;
-    var ox = (fw - dw) / 2, oy = (fh - dh) / 2;
-    var x = (ox + DOOR_U * dw) / fw, y = (oy + DOOR_V * dh) / fh;
-    return { x: Math.min(Math.max(x, 0.06), 0.94), y: Math.min(Math.max(y, 0.06), 0.94) };
+  /* the outlines live in js/world-map.js, so that the page itself stays light */
+  plate.querySelector('.bb-world__land').setAttribute('d', window.IMH_LAND || '');
+  countries.forEach(function (c) { c.setAttribute('d', (window.IMH_COUNTRIES || {})[c.getAttribute('data-id')] || ''); });
+
+  /* ---- what each tab shows ---- */
+  /* west, east, south, north: the whole part of the world, not only its marked countries */
+  var AREAS = {
+    'evropa': [-25, 45, 34, 72],
+    'asie': [30, 150, -10, 76],
+    'afrika': [-20, 53, -36, 38],
+    'severni-amerika': [-168, -52, 7, 82],
+    'jizni-amerika': [-83, -33, -56, 13]
+  };
+  /* the projection of the drawing: Miller, 1000 wide, top at 84° north */
+  function px(lon) { return (lon + 169) / 360 * 1000; }
+  function miller(lat) { return 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * Math.PI / 180)); }
+  function py(lat) { return (miller(84) - miller(lat)) * 1000 / (2 * Math.PI); }
+  var VIEWS = { '': [0, 0, 1000, 497] };            /* left, top, width, height */
+  Object.keys(AREAS).forEach(function (key) {
+    var a = AREAS[key];
+    VIEWS[key] = [px(a[0]), py(a[3]), px(a[1]) - px(a[0]), py(a[2]) - py(a[3])];
+  });
+
+  /* the cut that holds the whole wanted part, with air around it, in the proportions of the frame */
+  function fit(v) {
+    var air = v[2] >= 1000 ? 1.02 : 1.16;
+    var w = v[2] * air, h = v[3] * air, cx = v[0] + v[2] / 2, cy = v[1] + v[3] / 2;
+    var shape = (svg.clientHeight / svg.clientWidth) || h / w;
+    if (shape > h / w) h = w * shape; else w = h / shape;
+    return [cx - w / 2, cy - h / 2, w, h];
   }
-  function put(notes, img, fallbackW, cx, cy, scale) {
-    var fw = frame.clientWidth, fh = frame.clientHeight;
-    if (!fw || !fh) return;
-    var iw = img.naturalWidth || fallbackW, ih = img.naturalHeight || 941;
-    var s = Math.max(fw / iw, fh / ih), dw = iw * s, dh = ih * s, ox = (fw - dw) / 2, oy = (fh - dh) / 2;
-    notes.forEach(function (n) {
-      var u = parseFloat(n.getAttribute(window.innerWidth < 1500 && n.hasAttribute('data-u-narrow') ? 'data-u-narrow' : 'data-u')), v = parseFloat(n.getAttribute('data-v'));
-      if (isNaN(u) || isNaN(v)) return;
-      var x = cx + (ox + u * dw - cx) * scale, y = cy + (oy + v * dh - cy) * scale;
-      n.style.setProperty('--x', Math.min(Math.max(x / fw * 100, 4), 96).toFixed(2) + '%');
-      n.style.setProperty('--y', Math.min(Math.max(y / fh * 100, 8), 86).toFixed(2) + '%');
+
+  var chosen = '';                                  /* '' is the whole world */
+  var view = fit(VIEWS[chosen]);
+  var frame = 0;
+
+  function draw() {
+    var left = view[0], top = view[1], w = view[2], h = view[3];
+    svg.setAttribute('viewBox', view.join(' '));
+    points.forEach(function (p) {
+      var x = (p.getAttribute('data-x') - left) / w, y = (p.getAttribute('data-y') - top) / h;
+      p.style.left = (x * 100) + '%';
+      p.style.top = (y * 100) + '%';
+      p.classList.toggle('bb-world__point--away', x < 0 || x > 1 || y < 0 || y > 1);
     });
   }
-  function place(scale) { var d = door(); put(notesOut, outImg, 1672, d.x * frame.clientWidth, d.y * frame.clientHeight, scale); }
-  function placeIn(scale) { put(notesIn, inImg, 1670, frame.clientWidth * 0.5, frame.clientHeight * 0.56, scale); }
 
-  function rest() {
-    place(1); placeIn(1);
-    outView.style.removeProperty('--view-scale');
-    inView.style.setProperty('--view-scale', '1');
-    inn.style.setProperty('--in-on', '1');
-    show(notesOut, true); show(notesIn, true);
+  function moveTo(target) {
+    window.cancelAnimationFrame(frame);
+    if (reduce.matches) { view = target; draw(); return; }
+    var from = view, start = null;
+    frame = window.requestAnimationFrame(function step(now) {
+      if (start === null) start = now;
+      var t = Math.min((now - start) / 1100, 1);
+      var k = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      view = from.map(function (v, i) { return v + (target[i] - v) * k; });
+      draw();
+      if (t < 1) frame = window.requestAnimationFrame(step);
+    });
   }
-  function paint() {
-    queued = false;
-    if (!pinned.matches || reduce.matches) { rest(); return; }
-    var travel = track.offsetHeight - stage.offsetHeight;
-    if (travel <= 0) { rest(); return; }
-    var p = -track.getBoundingClientRect().top / travel;
-    if (p < 0) p = 0;
-    if (p > 1) p = 1;
-    var d = door();
-    out.style.setProperty('--door-x', (d.x * 100).toFixed(2) + '%');
-    out.style.setProperty('--door-y', (d.y * 100).toFixed(2) + '%');
-    var settle = 1 + OUT_SETTLE * (1 - span(p, 0, SETTLED)), push = 1 + PUSH * accel(span(p, GO, DISS1));
-    outView.style.setProperty('--view-scale', (settle * push).toFixed(4));
-    place(settle * push);
-    inn.style.setProperty('--in-on', smooth(span(p, DISS0, DISS1)).toFixed(4));
-    var k = span(p, DISS0, DEEP), inScale = IN_FROM + (IN_TO - IN_FROM) * k;
-    inView.style.setProperty('--view-scale', inScale.toFixed(4));
-    placeIn(inScale);
-    show(notesOut, p >= NOTES_OUT && p < GO);
-    show(notesIn, p >= NOTES_IN);
-  }
-  function onScroll() { if (queued) return; queued = true; window.requestAnimationFrame(paint); }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  (pinned.addEventListener ? pinned.addEventListener.bind(pinned, 'change') : pinned.addListener.bind(pinned))(onScroll);
-  if (!outImg.complete) outImg.addEventListener('load', onScroll);
-  if (!inImg.complete) inImg.addEventListener('load', onScroll);
-  paint();
+  function refit() { view = fit(VIEWS[chosen]); draw(); }
+
+  /* ---- routes from Prague ---- */
+  var routes = points.filter(function (p) { return p !== hub; }).map(function (p) {
+    var from = [+hub.getAttribute('data-x'), +hub.getAttribute('data-y')];
+    var to = [+p.getAttribute('data-x'), +p.getAttribute('data-y')];
+    var lift = Math.hypot(to[0] - from[0], to[1] - from[1]) * 0.18;
+    var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.classList.add('bb-world__route');
+    if (p.classList.contains('bb-world__point--near')) path.classList.add('bb-world__route--near');
+    svg.appendChild(path);
+    return { id: p.getAttribute('data-id'), point: p, path: path, from: from, to: to,
+             bend: [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 - lift] };
+  });
+
+  /* the route as far as the share e of its way (0 to 1) */
+  function trace(r, e) {
+    var a = r.from, c = r.bend, b = r.to;
+    var c1 = [a[0] + (c[0] - a[0]) * e, a[1] + (c[1] - a[1]) * e];
+    var c2 = [c[0] + (b[0] - c[0]) * e, c[1] + (b[1] - c[1]) * e];
+    var end = [c1[0] + (c2[0] - c1[0]) * e, c1[1] + (c2[1] - c1[1]) * e];
+    r.path.setAttribute('d', 'M' + a + 'Q' + c1 + ' ' + end);
+  }
+
+  /* the routes of a part (or all of them) grow out of Prague one after another; each mark appears as its
+     route arrives */
+  var growing = 0;
+  function play(delay) {
+    window.cancelAnimationFrame(growing);
+    var list = routes.filter(function (r) { return !chosen || regionOf(r.id) === chosen; });
+    routes.forEach(function (r) { trace(r, 1); r.point.classList.remove('bb-world__point--waiting'); });
+    if (reduce.matches) return;
+    list.forEach(function (r) { trace(r, 0); r.point.classList.add('bb-world__point--waiting'); });
+    var start = null, GROW = 950, STEP = list.length > 6 ? 80 : 170;
+    growing = window.requestAnimationFrame(function step(now) {
+      if (start === null) start = now + delay;
+      var done = true;
+      list.forEach(function (r, i) {
+        var t = Math.max(0, Math.min((now - start - i * STEP) / GROW, 1));
+        trace(r, 1 - Math.pow(1 - t, 3));
+        if (t < 1) done = false;
+        else r.point.classList.remove('bb-world__point--waiting');
+      });
+      if (!done) growing = window.requestAnimationFrame(step);
+    });
+  }
+
+  /* ---- picking out ---- */
+  /* test: says whether a place (by id) is picked out; null shows everything alike */
+  function show(test) {
+    function mark(el, block, id) {
+      var on = !!test && test(id);
+      el.classList.toggle(block + '--active', on);
+      el.classList.toggle(block + '--dimmed', !!test && !on);
+    }
+    routes.forEach(function (r) { mark(r.path, 'bb-world__route', r.id); });
+    points.forEach(function (p) { mark(p, 'bb-world__point', p.getAttribute('data-id')); });
+    countries.forEach(function (c) { mark(c, 'bb-world__country', c.getAttribute('data-id')); });
+    hub.classList.remove('bb-world__point--dimmed');   /* Prague is never faded */
+  }
+  function showChosen() {
+    show(chosen ? function (id) { return regionOf(id) === chosen; } : null);
+  }
+  function enterPlace(id) {
+    reveal();
+    byId[id].classList.add('bb-world__point--named');
+    /* Prague stands for all its routes */
+    show(function (other) { return id === hubId || other === id; });
+  }
+  function leavePlace(id) {
+    byId[id].classList.remove('bb-world__point--named');
+    showChosen();
+  }
+
+  /* ---- the legend ---- */
+  function addEntry(text, over, out) {
+    var li = document.createElement('li'), button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'bb-world__legend-btn';
+    button.textContent = text;
+    ['mouseenter', 'focus'].forEach(function (e) { button.addEventListener(e, over); });
+    ['mouseleave', 'blur'].forEach(function (e) { button.addEventListener(e, out); });
+    li.appendChild(button);
+    legend.appendChild(li);
+  }
+  /* the whole world is listed by its parts (there are far more countries than a legend can hold),
+     a part by its countries */
+  function fillLegend() {
+    legend.textContent = '';
+    if (!chosen) {
+      tabs.slice(1).forEach(function (t) {
+        var key = t.getAttribute('data-region');
+        addEntry(t.textContent,
+          function () { show(function (id) { return regionOf(id) === key; }); },
+          showChosen);
+      });
+      return;
+    }
+    points.filter(function (p) { return p.getAttribute('data-region') === chosen; }).forEach(function (p) {
+      var id = p.getAttribute('data-id');
+      var over = function () { enterPlace(id); };
+      addEntry(p.querySelector('.bb-world__name').textContent, over, function () { leavePlace(id); });
+    });
+  }
+
+  /* ---- choosing a part ---- */
+  function choose(region) {
+    chosen = region;
+    plate.classList.toggle('bb-world__plate--europe', region === 'evropa');
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-region') === region;
+      t.classList.toggle('bb-world__tab--active', on);
+      t.setAttribute('aria-pressed', String(on));
+    });
+    points.forEach(function (p) {
+      p.classList.toggle('bb-world__point--labelled', p.getAttribute('data-region') === region);
+      p.classList.remove('bb-world__point--named');
+    });
+    showChosen();
+    fillLegend();
+    moveTo(fit(VIEWS[region]));
+    play(region ? 550 : 250);                       /* as the map is arriving */
+  }
+
+  tabs.forEach(function (t) { t.addEventListener('click', function () { choose(t.getAttribute('data-region')); }); });
+  points.concat(countries).forEach(function (el) {
+    var id = el.getAttribute('data-id');
+    el.addEventListener('mouseenter', function () { enterPlace(id); });
+    el.addEventListener('mouseleave', function () { leavePlace(id); });
+  });
+
+  /* ---- the first appearance: once, when the map is in view ---- */
+  var revealed = false;
+  function reveal() { if (!revealed) { revealed = true; play(0); } }
+
+  routes.forEach(function (r) { trace(r, 1); });
+  fillLegend();
+  draw();
+  window.addEventListener('resize', refit);
+  if ('ResizeObserver' in window) new ResizeObserver(refit).observe(svg);   /* fonts, tabs wrapping */
+
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    routes.forEach(function (r) { trace(r, 0); r.point.classList.add('bb-world__point--waiting'); });
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      seen.disconnect();
+      reveal();
+    }, { threshold: 0.85 });
+    seen.observe(plate.querySelector('.bb-world__map'));
+  } else {
+    revealed = true;
+  }
+
+  /* ---- the stop on the map ---- */
+  /* the map brings itself onto the screen: when a scroll comes to rest while approaching it (from above or
+     from below), and when someone presses anything on it. Scrolling away from it is never held back. */
+  var track = plate.closest('.bb-world__track');
+  var stage = plate.closest('.bb-world__stage');
+  var rest = 0, lastY = window.pageYOffset, down = true;
+
+  /* how far the page is from the map filling the screen: above it > 0, past its short stop < 0, there 0 */
+  function offset() {
+    var style = window.getComputedStyle(stage);
+    if (style.position !== 'sticky') return 0;
+    var gap = track.getBoundingClientRect().top - (parseFloat(style.top) || 0);
+    var hold = track.offsetHeight - stage.offsetHeight;
+    if (gap > 2) return gap;
+    return gap < -hold - 2 ? gap + hold : 0;
+  }
+  function bring(by) {
+    if (by) window.scrollBy({ top: by, behavior: reduce.matches ? 'auto' : 'smooth' });
+  }
+
+  window.addEventListener('scroll', function () {
+    var y = window.pageYOffset;
+    if (y !== lastY) { down = y > lastY; lastY = y; }
+    window.clearTimeout(rest);
+    rest = window.setTimeout(function () {
+      var by = offset();
+      var approaching = down ? by > 0 : by < 0;
+      if (approaching && Math.abs(by) < window.innerHeight * .6) bring(by);
+    }, 180);
+  }, { passive: true });
+  plate.addEventListener('click', function () { bring(offset()); });
 })();
 
 /* Supplier form (page "Pro dodavatele"): the same errors next to the field; not connected to e-mail yet. */
