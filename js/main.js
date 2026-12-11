@@ -436,7 +436,7 @@
     if (!validContacts()) return;
     if (typeValue() === 'Podle katalogu') {
       if (!choice().length) {
-        showError(pickToggle, 'Vyberte prosím alespoň jednu oblast z katalogu, nebo přepněte na „Na míru nebo poradit“.');
+        showError(pickToggle, 'Vyberte prosím alespoň jednu oblast z katalogu, nebo přepněte na „Poptávka na míru či konzultace“.');
         pickToggle.focus();
         return;
       }
@@ -701,11 +701,10 @@
   }
 
   /* ---- the stop on the map ---- */
-  /* the map brings itself onto the screen: when a scroll comes to rest while approaching it (from above or
-     from below), and when someone presses anything on it. Scrolling away from it is never held back. */
+  /* while scrolling the map only stands still for a moment (CSS, sticky stage); the page is never moved on
+     its own, the reader may be reading the text above. Pressing anything on the map brings it onto the screen. */
   var track = plate.closest('.bb-world__track');
   var stage = plate.closest('.bb-world__stage');
-  var rest = 0, lastY = window.pageYOffset, down = true;
 
   /* how far the page is from the map filling the screen: above it > 0, past its short stop < 0, there 0 */
   function offset() {
@@ -720,16 +719,6 @@
     if (by) window.scrollBy({ top: by, behavior: reduce.matches ? 'auto' : 'smooth' });
   }
 
-  window.addEventListener('scroll', function () {
-    var y = window.pageYOffset;
-    if (y !== lastY) { down = y > lastY; lastY = y; }
-    window.clearTimeout(rest);
-    rest = window.setTimeout(function () {
-      var by = offset();
-      var approaching = down ? by > 0 : by < 0;
-      if (approaching && Math.abs(by) < window.innerHeight * .6) bring(by);
-    }, 180);
-  }, { passive: true });
   plate.addEventListener('click', function () { bring(offset()); });
 })();
 
@@ -748,10 +737,10 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var rules = [
-      ['s-name', function (v) { return v ? '' : 'Vyplňte prosím jméno a příjmení.'; }],
+      ['s-name', function (v) { return v ? '' : 'Vyplňte prosím jméno kontaktní osoby.'; }],
       ['s-company', function (v) { return v ? '' : 'Vyplňte prosím název firmy.'; }],
       ['s-email', function (v) {
-        if (!v) return 'Vyplňte prosím e-mail.';
+        if (!v) return 'Vyplňte prosím pracovní e-mail.';
         return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Zadejte e-mail ve tvaru jmeno@firma.cz.';
       }],
       ['s-msg', function (v) { return v ? '' : 'Popište prosím svou nabídku.'; }]
