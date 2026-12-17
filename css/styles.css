@@ -1310,7 +1310,6 @@ body > main{
   transition:transform .5s cubic-bezier(.2,.7,.25,1);
 }
 /* an upright photograph in a wide frame: held low, where the floor and the steps are */
-.bb-insight__media--floor img{ object-position:center 85%; }
 .bb-insight__media--top img{ object-position:center top; }
 .bb-insight__media--bottom img{ object-position:center bottom; }
 .bb-insight__media:hover img,
@@ -3420,3 +3419,9 @@ body.bb-viewer-open{ overflow:hidden; }
 }
 /* the headings of the article text: the lines of about the same length */
 .bb-founder__head .bb-heading--block{ text-wrap:balance; }
+
+/* --- Hero photographs of the news, as on imholz.at: the frame of each picture and its tone; 3:2 on a tablet and phone --- */
+.bb-hero__image[src*="novinky-expo-osaka"]{ object-position:50% 100%; }
+.bb-hero__image[src*="buildn-green-2026-hero"]{ object-position:50% 35%; filter:brightness(96%) contrast(104%) saturate(108%); }
+.bb-hero__image[src*="dubai-woodshow-2025-hero"]{ object-position:50% 0%; filter:brightness(108%) contrast(103%) saturate(110%) sepia(6%); }
+@media (max-width:1119px){ .bb-hero__image[src*="images/news/"]{ aspect-ratio:3 / 2; } }
