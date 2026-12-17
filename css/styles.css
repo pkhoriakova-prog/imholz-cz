@@ -1278,6 +1278,19 @@ body > main{
   list-style:none;
 }
 .bb-insight{ display:flex; flex-direction:column; }
+.bb-insight__visual{ position:relative; }
+.bb-insight__disclosure{
+  position:absolute;
+  left:clamp(10px, 1vw, 18px);
+  bottom:clamp(10px, 1vw, 18px);
+  margin:0;
+  padding:6px 9px;
+  background:rgba(18,18,18,.68);
+  color:#fff;
+  font-size:clamp(10px, .7vw, 12px);
+  line-height:1.35;
+  pointer-events:none;
+}
 .bb-insight__media{
   position:relative;
   display:block;
@@ -3140,3 +3153,270 @@ textarea.bb-field__input{ padding-block:clamp(12px, .9vw, 16px); }
   .bb-field--files .bb-drop__remove{ min-height:44px; min-width:56px; padding:0 4px 0 8px; }
   .bb-field--files .bb-drop__list li{ min-height:48px; }
 }
+
+/* --- IM HOLZ CZ: page "O společnosti" ------------------------------------------------------
+   Sections of the About page of imholz.at: "Message from the Founder" (bb-founder),
+   "Where We Work" (here on green, bb-group) and "Insights" (bb-news). */
+#pribeh, #historie, #hodnoty, #pusobeni, #skupina, #novinky{ scroll-margin-top:var(--anchor-gap); }
+
+/* --- Message from the Founder: the label and the text on the first rule, the facts under the label, the portraits to the right --- */
+.bb-article__main{ background:var(--paper); }
+.bb-article__main::before{ content:none; }
+.bb-founder{ padding-block:clamp(52px, 6.5vw, 132px); }
+.bb-founder > .bb-shell{ position:relative; z-index:1; }
+.bb-article__intro{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2fr); align-items:start; }
+.bb-article__intro .bb-section__label{ grid-row:1; grid-column:1; }
+.bb-founder__head{ grid-row:1; grid-column:2; padding-left:var(--rule-inset); }
+.bb-founder__head .bb-copy--section{ max-width:34em; text-wrap:pretty; }
+.bb-article__facts{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr);
+  grid-row:2;
+  grid-column:1;
+  max-width:24em;
+  margin:var(--gap-block-media) 0 0;
+  border-top:1px solid var(--hairline-soft);
+}
+.bb-article__fact{ padding:var(--gap-para) var(--rule-inset) var(--gap-para) 0; }
+.bb-article__fact + .bb-article__fact{ border-top:1px solid var(--hairline-soft); }
+.bb-article__term{
+  margin:0 0 4px;
+  color:var(--ink-muted);
+  font-size:var(--label-fs);
+  font-weight:400;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.bb-article__def{ margin:0; color:var(--ink); font-size:var(--lede-fs); line-height:var(--lede-lh); text-wrap:balance; }
+.bb-article__media{ grid-row:2; grid-column:2; padding-left:var(--rule-inset); }
+.bb-article__gallery{
+  list-style:none;
+  margin:var(--gap-block-media) 0 0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:clamp(14px, 1.2vw, 26px) var(--rule-inset);
+}
+.bb-founder__ph{ margin:0; }
+.bb-founder__ph-box{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  aspect-ratio:4 / 5;
+  border:1px solid var(--hairline-soft);
+  background:repeating-linear-gradient(135deg, rgba(18,18,18,.016) 0 1px, transparent 1px 11px), var(--paper-warm);
+  color:var(--ink-muted);
+  font-size:clamp(10px, .62vw, 13px);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  text-align:center;
+}
+.bb-founder__ph-caption{ margin-top:clamp(10px, .9vw, 16px); color:var(--ink-muted); font-size:var(--lede-fs); line-height:1.4; }
+@media (max-width:1150px){
+  .bb-article__intro{ grid-template-columns:minmax(0, 1fr); gap:18px; }
+  .bb-article__intro .bb-section__label,
+  .bb-founder__head,
+  .bb-article__facts,
+  .bb-article__media{ grid-row:auto; grid-column:1; }
+  .bb-founder__head{ padding-left:0; }
+  .bb-article__facts{ max-width:none; margin-top:calc(var(--gap-block-media) - 18px - var(--gap-para) / 2); }
+  .bb-article__media{ padding-left:0; }
+  .bb-article__gallery{ margin-top:calc(var(--gap-block-media) - 18px - var(--gap-para) / 2 - 4px); }
+}
+/* the photographs of the gallery, as on imholz.at: portrait 4:5, landscape 4:3; a single one spans both columns; on a phone one column, 3:2 */
+.bb-article__image{ display:block; width:100%; height:auto; object-fit:cover; }
+.bb-article__image--p{ aspect-ratio:4 / 5; }
+.bb-article__image--l{ aspect-ratio:4 / 3; }
+.bb-article__gallery--1 .bb-project{ grid-column:1 / -1; }
+.bb-article__gallery--1 .bb-article__image--l{ aspect-ratio:16 / 9; }
+.bb-article__gallery--1 .bb-article__image--p{ aspect-ratio:3 / 2; }
+.bb-objpos-50-30{ object-position:50% 30%; }
+.bb-objpos-42-30{ object-position:42% 30%; }
+.bb-objpos-50-70{ object-position:50% 70%; }
+.bb-objpos-42-45{ object-position:42% 45%; }
+.bb-objpos-50-50{ object-position:50% 50%; }
+.bb-objpos-50-36{ object-position:50% 36%; }
+.bb-objpos-30-40{ object-position:30% 40%; }
+.bb-objpos-50-40{ object-position:50% 40%; }
+.bb-objpos-50-63{ object-position:50% 63%; }
+.bb-objpos-50-80{ object-position:50% 80%; }
+@media (max-width:767px){
+  .bb-article__gallery{ grid-template-columns:minmax(0, 1fr); }
+  .bb-article__main .bb-article__gallery .bb-article__image{ aspect-ratio:3 / 2; }
+}
+
+
+/* --- Group of companies: the green of the foot behind the usual "Where We Work" tiles (grey, hatched, a line drawing in the corner, as on imholz-group.com) --- */
+.bb-group{ color:var(--paper); }
+.bb-section__ground--green{ background:var(--green); }
+.bb-section__ground--green i + i{ border-left:1px solid rgba(255,255,255,.07); }
+.bb-section__ground--green::before{ border-left-color:rgba(255,255,255,.07); }
+.bb-section__ground--green::after{ border-right-color:rgba(255,255,255,.07); }
+.bb-group .bb-section__label{ color:rgba(255,255,255,.7); }
+.bb-group .bb-block__head .bb-heading{ color:var(--paper); }
+.bb-group .bb-block__head .bb-copy--section{ color:rgba(255,255,255,.78); }
+.bb-group .bb-block__head .bb-link-underline{ color:var(--paper); }
+.bb-group .bb-block__head .bb-link-underline:hover,
+.bb-group .bb-block__head .bb-link-underline:focus-visible{ color:#fff; }
+/* the lorry sits smaller inside its picture than the house in its own: scaled from the lower right corner it reads at the same weight */
+.bb-card__art--truck{ transform:scale(1.07); transform-origin:100% 100%; }
+
+/* --- Insights: photograph, one meta line, the title (no box) --- */
+.bb-news-cards{
+  list-style:none;
+  margin:var(--gap-block-media) 0 0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:clamp(28px, 3vw, 56px) clamp(14px, 1.15vw, 24px);
+}
+.bb-news__link{ display:flex; flex-direction:column; color:var(--ink); text-decoration:none; }
+.bb-news__media{
+  display:block;
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:5 / 4;
+  background:repeating-linear-gradient(135deg, rgba(18,18,18,.016) 0 1px, transparent 1px 11px), var(--paper-warm);
+}
+.bb-news__meta{
+  display:block;
+  margin-top:clamp(14px, 1.2vw, 24px);
+  color:var(--ink-muted);
+  font-size:clamp(11px, .677vw, 15px);
+  font-weight:500;
+  line-height:1.3;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.bb-heading--news{
+  display:block;
+  max-width:18em;
+  margin:clamp(8px, .7vw, 14px) 0 0;
+  font-size:clamp(19px, 1.5vw, 30px);
+  font-weight:500;
+  line-height:1.22;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+  transition:color .25s ease;
+}
+.bb-news__link:hover .bb-heading--news,
+.bb-news__link:focus-visible .bb-heading--news{ color:var(--green); }
+@media (max-width:1150px){ .bb-news-cards{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width:1150px){ .bb-news__media{ aspect-ratio:3 / 2; } }
+
+/* --- Photographs that open (as the portraits of "Message from the Founder" on imholz.at): caption over the photo, a click opens the viewer --- */
+.bb-project{ display:flex; flex-direction:column; }
+.bb-project__figure{ position:relative; margin:0; }
+.bb-project__open{
+  display:block;
+  width:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  overflow:hidden;
+  cursor:zoom-in;
+}
+.bb-project__image{ transition:transform .5s cubic-bezier(.2, .7, .25, 1); }
+.bb-project__open:hover .bb-project__image,
+.bb-project__open:focus-visible .bb-project__image{ transform:scale(1.04); }
+.bb-project__open:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
+.bb-project__figure .bb-disclosure--overlay{ max-width:calc(100% - 28px); font-size:clamp(9px, .52vw, 11px); pointer-events:none; }
+.bb-project__figure .bb-disclosure--overlay span{ display:block; }
+@media (max-width:1150px){
+  .bb-project__figure .bb-disclosure--overlay{ font-size:11px; }
+}
+
+/* the viewer: the photograph at full size on a dark ground, caption under it */
+.bb-viewer{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:clamp(16px, 3vw, 56px);
+  background:rgba(18,18,18,.94);
+}
+.bb-viewer[hidden]{ display:none; }
+.bb-viewer__backdrop{ position:absolute; inset:0; padding:0; border:0; background:none; cursor:zoom-out; }
+.bb-viewer__frame{ position:relative; display:flex; flex-direction:column; align-items:flex-start; max-width:100%; max-height:100%; margin:0; }
+.bb-viewer__image{ width:auto; height:auto; max-width:100%; max-height:calc(100vh - clamp(120px, 12vw, 180px)); object-fit:contain; }
+.bb-viewer__details{ width:100%; margin:12px 0 0; text-align:left; }
+.bb-viewer__title{ margin:0 0 5px; color:#fff; font-size:clamp(16px, 1.05vw, 22px); font-weight:600; line-height:1.25; }
+.bb-viewer__title[hidden]{ display:none; }
+.bb-viewer__caption{ margin:0; color:rgba(255,255,255,.82); font-size:clamp(12px, .68vw, 14px); line-height:1.45; letter-spacing:.01em; }
+.bb-viewer__close,
+.bb-viewer__nav{
+  position:absolute;
+  z-index:1;
+  border:1px solid rgba(255,255,255,.4);
+  background:none;
+  color:#fff;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background-color .2s ease;
+}
+.bb-viewer__close:hover, .bb-viewer__nav:hover,
+.bb-viewer__close:focus-visible, .bb-viewer__nav:focus-visible{ background-color:rgba(255,255,255,.14); }
+.bb-viewer__close{ top:clamp(16px, 3vw, 56px); right:clamp(16px, 3vw, 56px); padding:10px 18px; }
+.bb-viewer__nav{ top:50%; width:46px; height:46px; font-size:17px; letter-spacing:0; transform:translateY(-50%); }
+.bb-viewer__nav--prev{ left:clamp(12px, 2vw, 40px); }
+.bb-viewer__nav--next{ right:clamp(12px, 2vw, 40px); }
+.bb-viewer__nav:disabled{ opacity:.3; cursor:default; background:none; }
+.bb-viewer__count{ position:absolute; bottom:clamp(14px, 2.4vw, 40px); left:50%; margin:0; color:rgba(255,255,255,.7); font-size:12px; letter-spacing:.14em; transform:translateX(-50%); }
+body.bb-viewer-open{ overflow:hidden; }
+/* on a phone the arrows sit at the foot, the counter above them (as on imholz.at) */
+@media (max-width:767px){
+  .bb-viewer__nav{ top:auto; bottom:clamp(14px, 2.4vw, 40px); transform:none; }
+  .bb-viewer__count{ bottom:calc(clamp(14px, 2.4vw, 40px) + 58px); }
+}
+
+/* --- Values: the cards are white on the grey ground --- */
+.bb-values .bb-card--audience{ background:#fff; }
+
+/* group tiles as on imholz-group.com: the drawing closes the tile, in the flow under the text, pushed to the foot and the right edge */
+.bb-group .bb-card--work{ aspect-ratio:auto; }
+.bb-group .bb-card__art{
+  position:static;
+  order:99;
+  align-self:flex-end;
+  width:auto;
+  max-width:none;
+  height:clamp(175px, 17.3vw, 275px);
+  margin:clamp(8px, 1vw, 16px) calc(-1 * var(--work-px)) calc(-1 * var(--work-py)) 0;
+}
+@media (max-width:640px){
+  .bb-group .bb-card__art{ width:70%; height:auto; }
+}
+/* tablets: the two group tiles are the same height (the shorter one gives its space to the gap above the link) */
+.bb-group .bb-work-grid{ align-items:stretch; }
+
+/* --- News with photographs (the "Insights" of imholz.at): the photograph fills the frame, a small caption sits on it, the title turns green on hover --- */
+.bb-news__img{ position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s cubic-bezier(.2, .7, .25, 1); }
+.bb-news__link:hover .bb-news__img,
+.bb-news__link:focus-visible .bb-news__img{ transform:scale(1.04); }
+.bb-news__media .bb-disclosure.bb-disclosure--overlay{ position:absolute; left:clamp(14px, 1.15vw, 24px); bottom:clamp(12px, 1vw, 20px); max-width:calc(100% - 28px); margin:0; padding:7px 11px 8px; background:rgba(18,18,18,.62); color:#fff; font-size:clamp(10px, .573vw, 12.5px); pointer-events:none; }
+.bb-disclosure--hero{ width:max-content; max-width:calc(100% - 48px); }
+.bb-news-cards--three{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+@media (max-width:1150px){ .bb-news-cards--three{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width:767px){
+  .bb-news-cards, .bb-news-cards--three{ grid-template-columns:minmax(0, 1fr); }
+  .bb-news__media{ aspect-ratio:3 / 2; }
+}
+.bb-feed-more{ margin:var(--gap-block-media) 0 0; }
+.bb-feed-more .bb-link-underline{ margin-top:0; }
+
+/* captions of the photographs, as on imholz.at: two lines, each on one line (cut with an ellipsis); on a phone the caption leaves the photograph and stands under it */
+.bb-disclosure__event,
+.bb-disclosure__place{ display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.bb-project__figure .bb-disclosure--overlay{ white-space:nowrap; }
+@media (max-width:767px){
+  .bb-project__figure .bb-disclosure.bb-disclosure--overlay{ position:static; max-width:none; margin-top:10px; padding:0; background:none; color:var(--ink-muted); white-space:normal; }
+}
+/* the headings of the article text: the lines of about the same length */
+.bb-founder__head .bb-heading--block{ text-wrap:balance; }

@@ -801,3 +801,55 @@
   ['dragenter', 'dragover'].forEach(function (e) { drop.addEventListener(e, function () { drop.classList.add('bb-drop--over'); }); });
   ['dragleave', 'drop'].forEach(function (e) { drop.addEventListener(e, function () { drop.classList.remove('bb-drop--over'); }); });
 })();
+
+/* Photo viewer (as on imholz.at): a click on a photograph with .bb-project__open opens it at full size with its caption.
+   Arrows or the buttons move between the photographs of the page, Esc or a click outside closes. */
+(function () {
+  var viewer = document.getElementById('foto-ansicht');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.bb-project__open'));
+  if (!viewer || !buttons.length) return;
+  var img = viewer.querySelector('.bb-viewer__image');
+  var title = viewer.querySelector('.bb-viewer__title');
+  var caption = viewer.querySelector('.bb-viewer__caption');
+  var count = viewer.querySelector('.bb-viewer__count');
+  var prev = viewer.querySelector('.bb-viewer__nav--prev');
+  var next = viewer.querySelector('.bb-viewer__nav--next');
+  var current = 0, opener = null;
+
+  function show(i) {
+    current = i;
+    var b = buttons[i], pic = b.querySelector('img'), cap = b.parentNode.querySelector('.bb-disclosure');
+    var ev = cap && cap.querySelector('.bb-disclosure__event'), pl = cap && cap.querySelector('.bb-disclosure__place');
+    img.src = pic.currentSrc || pic.src;
+    img.alt = pic.alt;
+    title.textContent = ev ? ev.textContent.trim() : '';
+    title.hidden = !ev;
+    caption.textContent = pl ? pl.textContent.trim() : '';
+    count.textContent = (i + 1) + ' / ' + buttons.length;
+    prev.disabled = i === 0;
+    next.disabled = i === buttons.length - 1;
+  }
+  function open(i, from) {
+    opener = from;
+    show(i);
+    viewer.hidden = false;
+    document.body.classList.add('bb-viewer-open');
+    viewer.querySelector('.bb-viewer__close').focus();
+  }
+  function close() {
+    viewer.hidden = true;
+    document.body.classList.remove('bb-viewer-open');
+    if (opener) opener.focus();
+  }
+  buttons.forEach(function (b, i) { b.addEventListener('click', function () { open(i, b); }); });
+  prev.addEventListener('click', function () { if (current > 0) show(current - 1); });
+  next.addEventListener('click', function () { if (current < buttons.length - 1) show(current + 1); });
+  viewer.querySelector('.bb-viewer__close').addEventListener('click', close);
+  viewer.querySelector('.bb-viewer__backdrop').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (viewer.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft' && current > 0) show(current - 1);
+    else if (e.key === 'ArrowRight' && current < buttons.length - 1) show(current + 1);
+  });
+})();
