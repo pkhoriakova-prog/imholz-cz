@@ -511,6 +511,33 @@ body > main{
   background:var(--hairline-soft);
 }
 
+/* A neutral frame for hero photographs planned in the shoot list. */
+.bb-hero__placeholder{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  aspect-ratio:16 / 9;
+  padding:clamp(24px, 3vw, 58px);
+  border:1px solid var(--hairline);
+  background:repeating-linear-gradient(135deg, rgba(18,18,18,.018) 0 1px, transparent 1px 11px), var(--paper-warm);
+}
+.bb-hero__placeholder-label{
+  color:var(--green);
+  font-size:var(--label-fs);
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.bb-hero__placeholder-title{
+  max-width:18ch;
+  color:var(--ink);
+  font-size:clamp(28px, 3.25vw, 68px);
+  font-weight:500;
+  line-height:1.16;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+
 .bb-hero__figure--school .bb-hero__image,
 .bb-hero__figure--bottom .bb-hero__image{
   object-position:center bottom;
@@ -599,7 +626,8 @@ body > main{
   .bb-copy--hero{ font-size:15px; line-height:1.5; }
   .bb-link-underline{ font-size:12px; }
 
-  .bb-hero__image{ aspect-ratio:3 / 2; }
+  .bb-hero__image,
+  .bb-hero__placeholder{ aspect-ratio:3 / 2; }
   .bb-disclosure{ font-size:12px; }
 }
 
@@ -3156,7 +3184,9 @@ textarea.bb-field__input{ padding-block:clamp(12px, .9vw, 16px); }
 /* --- IM HOLZ CZ: page "O společnosti" ------------------------------------------------------
    Sections of the About page of imholz.at: "Message from the Founder" (bb-founder),
    "Where We Work" (here on green, bb-group) and "Insights" (bb-news). */
-#pribeh, #historie, #hodnoty, #pusobeni, #skupina, #novinky{ scroll-margin-top:var(--anchor-gap); }
+#historie, #hodnoty, #pusobeni, #skupina, #novinky{ scroll-margin-top:var(--anchor-gap); }
+#pribeh{ scroll-margin-top:0; }
+@media (max-width:1150px){ .bb-desktop-break{ display:none; } }
 
 /* --- Message from the Founder: the label and the text on the first rule, the facts under the label, the portraits to the right --- */
 .bb-article__main{ background:var(--paper); }
@@ -3377,6 +3407,8 @@ body.bb-viewer-open{ overflow:hidden; }
 
 /* --- Values: the cards are white on the grey ground --- */
 .bb-values .bb-card--audience{ background:#fff; }
+.bb-values .bb-solution__items{ margin-top:var(--gap-para); }
+.bb-values .bb-solution__item--static{ display:flex; align-items:center; min-height:44px; color:var(--green); font-weight:500; }
 
 /* group tiles as on imholz-group.com: the drawing closes the tile, in the flow under the text, pushed to the foot and the right edge */
 .bb-group .bb-card--work{ aspect-ratio:auto; }
